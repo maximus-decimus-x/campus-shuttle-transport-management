@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration | Campus Shuttle</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body class="auth-page">
+
+    <header class="auth-header">
+
+        <nav class="auth-nav container">
+
+            <a href="index.html" class="logo">
+                <span class="logo-mark">C</span>
+                <span>Campus Shuttle</span>
+            </a>
+
+            <a href="index.html" class="auth-back">
+                Back to home
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <main class="auth-main">
+
+        <div class="auth-container">
+
+            <div class="auth-heading">
+
+                <h1>Create your student account.</h1>
+
+                <p>
+                    Register to access shuttle routes, schedules
+                    and seat reservations.
+                </p>
+
+            </div>
+
+
+            <div class="auth-card">
+
+                <div id="auth-message"
+                    class="auth-message"
+                    role="status"
+                    aria-live="polite">
+                </div>
+
+
+                <form id="register-form" class="auth-form">
+
+                    <div class="form-group">
+
+                        <label for="full-name">Full name</label>
+
+                        <input
+                            type="text"
+                            id="full-name"
+                            name="full_name"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            minlength="2"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="student-id">Student ID</label>
+
+                        <input
+                            type="text"
+                            id="student-id"
+                            name="student_id"
+                            placeholder="Enter your student ID"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="email">University email</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your university email"
+                            autocomplete="email"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="phone">Phone number</label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="Enter your phone number"
+                            pattern="[0-9+\-\s()]{7,20}"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="password">Password</label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Create a password"
+                                minlength="8"
+                                autocomplete="new-password"
+                                required>
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-target="password">
+                                Show
+                            </button>
+
+                        </div>
+
+                        <p class="password-hint">
+                            Use at least 8 characters.
+                        </p>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="confirm-password">
+                            Confirm password
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="confirm-password"
+                                name="confirm_password"
+                                placeholder="Enter your password again"
+                                minlength="8"
+                                autocomplete="new-password"
+                                required>
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-target="confirm-password">
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <label class="terms-option">
+
+                        <input type="checkbox" id="terms" required>
+
+                        <span>
+                            I agree to the Campus Shuttle terms and conditions.
+                        </span>
+
+                    </label>
+
+
+                    <button type="submit" class="btn btn-primary">
+                        Create account
+                    </button>
+
+                </form>
+
+
+                <div class="auth-switch">
+
+                    Already registered?
+
+                    <a href="login.html">Sign in</a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <footer class="auth-footer">
+
+        <div class="container">
+            © <span id="year"></span> Campus Shuttle
+        </div>
+
+    </footer>
+
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+
+</body>
+</html>
