@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Feedback | Campus Shuttle</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
+    <link rel="stylesheet" href="../../css/student.css">
+
+</head>
+
+<body>
+
+    <div class="student-layout">
+
+        <!-- Sidebar -->
+
+        <aside class="student-sidebar">
+
+            <a href="../../index.html" class="logo">
+                <span class="logo-mark">C</span>
+                <span>Campus Shuttle</span>
+            </a>
+
+            <p class="sidebar-heading">Student portal</p>
+
+            <button
+                class="student-menu-toggle"
+                id="student-menu-toggle"
+                aria-expanded="false"
+                aria-controls="student-nav">
+                Menu
+            </button>
+
+            <ul class="student-nav" id="student-nav">
+
+                <li>
+                    <a href="dashboard.html">Dashboard</a>
+                </li>
+
+                <li>
+                    <a href="bookings.html">My Bookings</a>
+                </li>
+
+                <li>
+                    <a href="feedback.html" class="active">
+                        Feedback
+                    </a>
+                </li>
+
+            </ul>
+
+            <div class="student-sidebar-footer">
+                <a href="../../index.html">Back to website</a>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+
+        <main class="student-main">
+
+            <header class="student-topbar">
+
+                <h2>Transport feedback</h2>
+
+                <div class="student-user">
+
+                    <div class="student-user-details">
+                        <strong>Student Account</strong>
+                        <span>Student</span>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <section class="student-heading">
+
+                <h1>Share your feedback.</h1>
+
+                <p>
+                    Report transportation problems or suggest improvements
+                    to the university transport service.
+                </p>
+
+            </section>
+
+
+            <section class="feedback-container">
+
+                <div class="student-notice">
+                    Your feedback form is currently a frontend demonstration.
+                    Submissions will be stored once the backend is connected.
+                </div>
+
+
+                <div id="feedback-message"></div>
+
+
+                <div class="form-container">
+
+                    <form id="feedback-form">
+
+                        <div class="form-group">
+
+                            <label for="feedback-type">
+                                Feedback category
+                            </label>
+
+                            <select id="feedback-type" required>
+
+                                <option value="">
+                                    Select a category
+                                </option>
+
+                                <option value="route">
+                                    Route issue
+                                </option>
+
+                                <option value="driver">
+                                    Driver conduct
+                                </option>
+
+                                <option value="vehicle">
+                                    Vehicle condition
+                                </option>
+
+                                <option value="schedule">
+                                    Schedule or delay
+                                </option>
+
+                                <option value="other">
+                                    Other
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="booking-id">
+                                Booking ID (optional)
+                            </label>
+
+                            <input
+                                type="text"
+                                id="booking-id"
+                                placeholder="Enter your booking ID">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Rate your experience</label>
+
+                            <div class="rating-options">
+
+                                <label>
+                                    <input type="radio"
+                                        name="rating"
+                                        value="1"
+                                        required>
+                                    1 - Poor
+                                </label>
+
+                                <label>
+                                    <input type="radio"
+                                        name="rating"
+                                        value="2">
+                                    2 - Fair
+                                </label>
+
+                                <label>
+                                    <input type="radio"
+                                        name="rating"
+                                        value="3">
+                                    3 - Average
+                                </label>
+
+                                <label>
+                                    <input type="radio"
+                                        name="rating"
+                                        value="4">
+                                    4 - Good
+                                </label>
+
+                                <label>
+                                    <input type="radio"
+                                        name="rating"
+                                        value="5">
+                                    5 - Excellent
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="feedback-description">
+                                Describe your experience
+                            </label>
+
+                            <textarea
+                                id="feedback-description"
+                                placeholder="Explain the issue or share your suggestion..."
+                                minlength="10"
+                                required>
+                            </textarea>
+
+                        </div>
+
+
+                        <div class="form-actions">
+
+                            <button type="submit" class="btn btn-primary">
+                                Submit feedback
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script src="../../js/main.js"></script>
+    <script src="../../js/student.js"></script>
+
+</body>
+
+</html>
