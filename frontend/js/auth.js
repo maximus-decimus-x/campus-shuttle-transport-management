@@ -1,7 +1,7 @@
 
 /* =====================================
    CAMPUS SHUTTLE
-   AUTHENTICATION
+   AUTHENTICATION JAVASCRIPT
 ===================================== */
 
 
@@ -9,19 +9,27 @@
 
 document.querySelectorAll(".password-toggle").forEach(button => {
 
-    button.addEventListener("click", () => {
+    button.addEventListener("click", function () {
 
-        const input = document.getElementById(
-            button.dataset.target
-        );
+        const targetId = this.getAttribute("data-target");
+        const passwordInput = document.getElementById(targetId);
 
-        if (!input) return;
+        if (!passwordInput) {
+            console.error("Password input not found:", targetId);
+            return;
+        }
 
-        const visible = input.type === "password";
+        if (passwordInput.type === "password") {
 
-        input.type = visible ? "text" : "password";
+            passwordInput.type = "text";
+            this.textContent = "Hide";
 
-        button.textContent = visible ? "Hide" : "Show";
+        } else {
+
+            passwordInput.type = "password";
+            this.textContent = "Show";
+
+        }
 
     });
 
@@ -37,25 +45,41 @@ function showAuthMessage(message, type) {
     if (!messageBox) return;
 
     messageBox.textContent = message;
-    messageBox.className = `auth-message show ${type}`;
+    messageBox.className = "auth-message show " + type;
 
 }
 
 
-/* ---------- LOGIN ---------- */
+/* ---------- CLEAR MESSAGE ---------- */
+
+function clearAuthMessage() {
+
+    const messageBox = document.getElementById("auth-message");
+
+    if (!messageBox) return;
+
+    messageBox.textContent = "";
+    messageBox.className = "auth-message";
+
+}
+
+
+/* ---------- LOGIN FORM ---------- */
 
 const loginForm = document.getElementById("login-form");
 
 if (loginForm) {
 
-    loginForm.addEventListener("submit", event => {
+    loginForm.addEventListener("submit", function (event) {
 
         event.preventDefault();
+
+        clearAuthMessage();
 
         if (!loginForm.reportValidity()) return;
 
         showAuthMessage(
-            "Your form is valid. Account authentication will be available after backend integration.",
+            "Form validated. Backend authentication is not connected yet.",
             "success"
         );
 
@@ -64,24 +88,71 @@ if (loginForm) {
 }
 
 
-/* ---------- REGISTRATION ---------- */
+/* ---------- REGISTRATION FORM ---------- */
 
 const registerForm = document.getElementById("register-form");
 
 if (registerForm) {
 
-    registerForm.addEventListener("submit", event => {
+    const passwordInput = document.getElementById("password");
+
+    const confirmPasswordInput =
+        document.getElementById("confirm-password");
+
+    const termsCheckbox = document.getElementById("terms");
+
+
+    // Check passwords whenever the user types
+
+    function checkPasswords() {
+
+        confirmPasswordInput.setCustomValidity("");
+
+        if (confirmPasswordInput.value === "") return;
+
+        if (passwordInput.value !== confirmPasswordInput.value) {
+
+            confirmPasswordInput.setCustomValidity(
+                "Passwords do not match."
+            );
+
+        }
+
+    }
+
+
+    passwordInput.addEventListener("input", function () {
+
+        checkPasswords();
+        clearAuthMessage();
+
+    });
+
+
+    confirmPasswordInput.addEventListener("input", function () {
+
+        checkPasswords();
+        clearAuthMessage();
+
+    });
+
+
+    // Registration submission
+
+    registerForm.addEventListener("submit", function (event) {
 
         event.preventDefault();
 
+        clearAuthMessage();
+
+        // Check required fields
+
         if (!registerForm.reportValidity()) return;
 
-        const password = document.getElementById("password").value;
 
-        const confirmPassword =
-            document.getElementById("confirm-password").value;
+        // Check password length
 
-        if (password.length < 8) {
+        if (passwordInput.value.length < 8) {
 
             showAuthMessage(
                 "Password must contain at least 8 characters.",
@@ -92,10 +163,19 @@ if (registerForm) {
 
         }
 
-        if (password !== confirmPassword) {
+
+        // Compare passwords
+
+        if (passwordInput.value !== confirmPasswordInput.value) {
+
+            confirmPasswordInput.setCustomValidity(
+                "Passwords do not match."
+            );
+
+            confirmPasswordInput.reportValidity();
 
             showAuthMessage(
-                "The passwords do not match.",
+                "Passwords do not match. Please enter them again.",
                 "error"
             );
 
@@ -103,7 +183,10 @@ if (registerForm) {
 
         }
 
-        if (!document.getElementById("terms").checked) {
+
+        // Check terms and conditions
+
+        if (!termsCheckbox.checked) {
 
             showAuthMessage(
                 "Please accept the terms and conditions.",
@@ -114,8 +197,11 @@ if (registerForm) {
 
         }
 
+
+        // Frontend validation successful
+
         showAuthMessage(
-            "Your information is valid. Account creation requires backend integration.",
+            "All fields are valid. Backend integration is required to create your account.",
             "success"
         );
 
