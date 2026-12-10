@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign In | Campus Shuttle</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body class="auth-page">
+
+    <header class="auth-header">
+        <nav class="auth-nav container">
+
+            <a href="index.html" class="logo">
+                <span class="logo-mark">C</span>
+                <span>Campus Shuttle</span>
+            </a>
+
+            <a href="index.html" class="auth-back">
+                Back to home
+            </a>
+
+        </nav>
+    </header>
+
+    <main class="auth-main">
+
+        <div class="auth-container">
+
+            <div class="auth-heading">
+
+                <h1>Sign in to your account.</h1>
+
+                <p>
+                    Access shuttle schedules, manage your bookings
+                    and view your transport information.
+                </p>
+
+            </div>
+
+            <div class="auth-card">
+
+                <div id="auth-message"
+                    class="auth-message"
+                    role="status"
+                    aria-live="polite">
+                </div>
+
+                <form id="login-form" class="auth-form">
+
+                    <div class="form-group">
+
+                        <label for="email">University email</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            autocomplete="username"
+                            required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="password">Password</label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required>
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-target="password">
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="auth-options">
+
+                        <label class="remember-option">
+                            <input type="checkbox" name="remember">
+                            Remember me
+                        </label>
+
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Sign in
+                    </button>
+
+                </form>
+
+                <div class="auth-switch">
+
+                    Don't have an account?
+
+                    <a href="register.html">Register here</a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="auth-footer">
+        <div class="container">
+            © <span id="year"></span> Campus Shuttle
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+
+</body>
+</html>
