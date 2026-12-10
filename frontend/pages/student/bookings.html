@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Bookings | Campus Shuttle</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
+    <link rel="stylesheet" href="../../css/student.css">
+
+</head>
+
+<body>
+
+    <div class="student-layout">
+
+        <!-- Sidebar -->
+
+        <aside class="student-sidebar">
+
+            <a href="../../index.html" class="logo">
+                <span class="logo-mark">C</span>
+                <span>Campus Shuttle</span>
+            </a>
+
+            <p class="sidebar-heading">Student portal</p>
+
+            <button
+                class="student-menu-toggle"
+                id="student-menu-toggle"
+                aria-expanded="false"
+                aria-controls="student-nav">
+                Menu
+            </button>
+
+            <ul class="student-nav" id="student-nav">
+
+                <li>
+                    <a href="dashboard.html">Dashboard</a>
+                </li>
+
+                <li>
+                    <a href="bookings.html" class="active">
+                        My Bookings
+                    </a>
+                </li>
+
+                <li>
+                    <a href="feedback.html">Feedback</a>
+                </li>
+
+            </ul>
+
+            <div class="student-sidebar-footer">
+                <a href="../../index.html">Back to website</a>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+
+        <main class="student-main">
+
+            <header class="student-topbar">
+                <h2>My bookings</h2>
+
+                <div class="student-user">
+                    <div class="student-user-details">
+                        <strong>Student Account</strong>
+                        <span>Student</span>
+                    </div>
+                </div>
+            </header>
+
+
+            <section class="student-heading">
+
+                <h1>Your shuttle reservations.</h1>
+
+                <p>
+                    Review your booked trips and their reservation status.
+                </p>
+
+            </section>
+
+
+            <div class="student-notice">
+                The records below are sample data for frontend testing.
+                Actual reservations will appear after database integration.
+            </div>
+
+
+            <section class="student-section">
+
+                <div class="student-controls">
+
+                    <input
+                        type="search"
+                        id="booking-search"
+                        placeholder="Search routes or booking IDs"
+                        aria-label="Search bookings">
+
+                    <select id="booking-filter"
+                        aria-label="Filter bookings by status">
+
+                        <option value="all">All statuses</option>
+                        <option value="pending">Pending</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table class="data-table" id="booking-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Route</th>
+                                <th>Date</th>
+                                <th>Departure</th>
+                                <th>Vehicle</th>
+                                <th>Status</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            <tr data-status="pending">
+
+                                <td><strong>BK-001</strong></td>
+
+                                <td>Campus – Gulberg</td>
+
+                                <td>Sample date</td>
+
+                                <td>08:00 AM</td>
+
+                                <td>BUS-01</td>
+
+                                <td>
+                                    <span class="status status-pending">
+                                        Pending
+                                    </span>
+                                </td>
+
+                            </tr>
+
+
+                            <tr data-status="completed">
+
+                                <td><strong>BK-002</strong></td>
+
+                                <td>Campus – DHA</td>
+
+                                <td>Sample date</td>
+
+                                <td>09:00 AM</td>
+
+                                <td>BUS-02</td>
+
+                                <td>
+                                    <span class="status status-completed">
+                                        Completed
+                                    </span>
+                                </td>
+
+                            </tr>
+
+
+                            <tr data-status="cancelled">
+
+                                <td><strong>BK-003</strong></td>
+
+                                <td>Campus – Model Town</td>
+
+                                <td>Sample date</td>
+
+                                <td>10:00 AM</td>
+
+                                <td>BUS-03</td>
+
+                                <td>
+                                    <span class="status status-cancelled">
+                                        Cancelled
+                                    </span>
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script src="../../js/main.js"></script>
+    <script src="../../js/student.js"></script>
+
+</body>
+
+</html>
