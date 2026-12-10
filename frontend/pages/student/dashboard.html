@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard | Campus Shuttle</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
+    <link rel="stylesheet" href="../../css/student.css">
+
+</head>
+
+<body>
+
+    <div class="student-layout">
+
+        <!-- Sidebar -->
+
+        <aside class="student-sidebar">
+
+            <a href="../../index.html" class="logo">
+                <span class="logo-mark">C</span>
+                <span>Campus Shuttle</span>
+            </a>
+
+            <p class="sidebar-heading">Student portal</p>
+
+            <button
+                class="student-menu-toggle"
+                id="student-menu-toggle"
+                aria-expanded="false"
+                aria-controls="student-nav">
+                Menu
+            </button>
+
+            <ul class="student-nav" id="student-nav">
+
+                <li>
+                    <a href="dashboard.html" class="active">
+                        Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="bookings.html">
+                        My Bookings
+                    </a>
+                </li>
+
+                <li>
+                    <a href="feedback.html">
+                        Feedback
+                    </a>
+                </li>
+
+            </ul>
+
+            <div class="student-sidebar-footer">
+
+                <a href="../../index.html">
+                    Back to website
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+
+        <main class="student-main">
+
+            <header class="student-topbar">
+
+                <h2>Student dashboard</h2>
+
+                <div class="student-user">
+
+                    <div class="student-user-details">
+                        <strong>Student Account</strong>
+                        <span>Student</span>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <section class="student-heading">
+
+                <h1>Welcome to your dashboard.</h1>
+
+                <p>
+                    View your shuttle information and manage
+                    your campus transportation.
+                </p>
+
+            </section>
+
+
+            <!-- Next Trip -->
+
+            <section class="student-section">
+
+                <div class="student-section-header">
+
+                    <h2>Your upcoming trip</h2>
+
+                    <a href="bookings.html">View all bookings</a>
+
+                </div>
+
+
+                <div class="next-trip">
+
+                    <div class="trip-details">
+
+                        <h2>Campus – Gulberg</h2>
+
+                        <p>
+                            Sample reservation information for
+                            the student dashboard.
+                        </p>
+
+                        <div class="trip-meta">
+
+                            <div>
+                                <span>Departure</span>
+                                <strong>08:00 AM</strong>
+                            </div>
+
+                            <div>
+                                <span>Vehicle</span>
+                                <strong>BUS-01</strong>
+                            </div>
+
+                            <div>
+                                <span>Route</span>
+                                <strong>Route 01</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="trip-side">
+
+                        <div>
+
+                            <p>Booking status</p>
+
+                            <h3>
+                                <span class="status status-pending">
+                                    Sample booking
+                                </span>
+                            </h3>
+
+                            <p>
+                                This is demonstration data.
+                                No actual reservation has been made.
+                            </p>
+
+                        </div>
+
+                        <a href="bookings.html"
+                            class="btn btn-primary">
+                            Manage bookings
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Transport Information -->
+
+            <section class="student-section">
+
+                <div class="student-section-header">
+
+                    <h2>Transport information</h2>
+
+                </div>
+
+
+                <div class="info-list">
+
+                    <div class="info-row">
+
+                        <div>
+                            <strong>Available routes</strong>
+                            <span>Browse university shuttle routes.</span>
+                        </div>
+
+                        <a href="../../index.html#routes"
+                            class="text-link">
+                            View routes
+                        </a>
+
+                    </div>
+
+
+                    <div class="info-row">
+
+                        <div>
+                            <strong>Seat reservations</strong>
+                            <span>Review your shuttle reservations.</span>
+                        </div>
+
+                        <a href="bookings.html"
+                            class="text-link">
+                            View bookings
+                        </a>
+
+                    </div>
+
+
+                    <div class="info-row">
+
+                        <div>
+                            <strong>Transport feedback</strong>
+                            <span>Report problems or submit suggestions.</span>
+                        </div>
+
+                        <a href="feedback.html"
+                            class="text-link">
+                            Submit feedback
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <p class="demo-note">
+                Demonstration interface. Trip and reservation information
+                will be loaded from the database after backend integration.
+            </p>
+
+        </main>
+
+    </div>
+
+
+    <script src="../../js/main.js"></script>
+    <script src="../../js/student.js"></script>
+
+</body>
+
+</html>
