@@ -119,78 +119,76 @@
 
             <!-- Next Trip -->
 
-            <section class="student-section">
+           <section class="student-section">
 
-                <div class="student-section-header">
+    <div class="student-section-header">
 
-                    <h2>Your upcoming trip</h2>
+        <h2>Your upcoming trip</h2>
 
-                    <a href="bookings.html">View all bookings</a>
+        <a href="bookings.html">View all bookings</a>
 
+    </div>
+
+    <div class="next-trip" id="dashboard-upcoming-trip">
+
+        <div class="trip-details">
+
+            <h2 id="dashboard-trip-route">No upcoming trips</h2>
+
+            <p id="dashboard-trip-description">
+                You haven't made an upcoming shuttle reservation.
+            </p>
+
+            <div class="trip-meta">
+
+                <div>
+                    <span>Departure</span>
+                    <strong id="dashboard-trip-time">--</strong>
                 </div>
 
-
-                <div class="next-trip">
-
-                    <div class="trip-details">
-
-                        <h2>Campus – Gulberg</h2>
-
-                        <p>
-                            Sample reservation information for
-                            the student dashboard.
-                        </p>
-
-                        <div class="trip-meta">
-
-                            <div>
-                                <span>Departure</span>
-                                <strong>08:00 AM</strong>
-                            </div>
-
-                            <div>
-                                <span>Vehicle</span>
-                                <strong>BUS-01</strong>
-                            </div>
-
-                            <div>
-                                <span>Route</span>
-                                <strong>Route 01</strong>
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="trip-side">
-
-                        <div>
-
-                            <p>Booking status</p>
-
-                            <h3>
-                                <span class="status status-pending">
-                                    Sample booking
-                                </span>
-                            </h3>
-
-                            <p>
-                                This is demonstration data.
-                                No actual reservation has been made.
-                            </p>
-
-                        </div>
-
-                        <a href="bookings.html" class="btn btn-primary">
-                            Manage bookings
-                        </a>
-
-                    </div>
-
+                <div>
+                    <span>Travel date</span>
+                    <strong id="dashboard-trip-date">--</strong>
                 </div>
 
-            </section>
+                <div>
+                    <span>Seats</span>
+                    <strong id="dashboard-trip-seats">--</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="trip-side">
+
+            <div>
+
+                <p>Booking status</p>
+
+                <h3>
+                    <span
+                        class="status status-pending"
+                        id="dashboard-trip-status">
+                        No booking
+                    </span>
+                </h3>
+
+                <p id="dashboard-trip-reference">
+                    Your upcoming reservation will appear here.
+                </p>
+
+            </div>
+
+            <a href="book-shuttle.html" class="btn btn-primary">
+                Book a shuttle
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
 
 
             <!-- Transport Information -->
