@@ -620,3 +620,38 @@
         min-width: 850px;
     }
 }
+
+
+/* Route Management */
+
+.admin-route-status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.admin-route-status.active {
+    background: #E5EFE8;
+    color: #263D31;
+}
+
+.admin-route-status.inactive {
+    background: #F2E9E5;
+    color: #8A4935;
+}
+
+@media (max-width: 650px) {
+    .admin-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-table-wrapper {
+        overflow-x: auto;
+    }
+
+    .admin-table {
+        min-width: 950px;
+    }
+}
