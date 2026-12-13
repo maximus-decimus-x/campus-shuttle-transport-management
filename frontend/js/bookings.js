@@ -1,31 +1,16 @@
 // =====================================
-// CAMPUS SHUTTLE BOOKING SYSTEM
-// Temporary localStorage implementation
+// MY BOOKINGS
 // =====================================
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    const bookingForm = document.getElementById("booking-form");
-
-    const pickupInput = document.getElementById("pickup");
-    const destinationInput = document.getElementById("destination");
-    const dateInput = document.getElementById("travel-date");
-    const departureInput = document.getElementById("departure");
-    const seatsInput = document.getElementById("seats");
-
-    const message = document.getElementById("booking-message");
-    const confirmation = document.getElementById("booking-confirmation");
-
     const STORAGE_KEY = "campusShuttleBookings";
 
-    const routeFares = {
-        "Main Campus-Gulberg": 250,
-        "Main Campus-Johar Town": 300,
-        "Main Campus-Model Town": 200,
-        "Gulberg-Johar Town": 250,
-        "Gulberg-Model Town": 200,
-        "Johar Town-Model Town": 250
-    };
+    const bookingsList = document.getElementById("bookings-list");
+    const searchInput = document.getElementById("booking-search");
+    const filterInput = document.getElementById("booking-filter");
+    const emptyMessage = document.getElementById("bookings-empty");
+    const bookingCount = document.getElementById("booking-count");
 
     function getBookings() {
         try {
@@ -35,188 +20,121 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    function calculateFare(pickup, destination) {
-        return routeFares[pickup + "-" + destination] ||
-            routeFares[destination + "-" + pickup] || 0;
-    }
-
     function formatDate(date) {
-        if (!date) return "Not selected";
+        if (!date) return "Not available";
 
         const [year, month, day] = date.split("-");
         return `${day}/${month}/${year}`;
     }
 
-    function generateReference() {
-        return "CS-" + Date.now().toString().slice(-8);
-    }
+    function createBookingCard(booking) {
 
-    function showError(text) {
-        message.textContent = text;
-        message.className = "booking-message error";
-    }
+        const card = document.createElement("article");
+        card.className = "booking-history-card";
 
-    function clearMessage() {
-        message.textContent = "";
-        message.className = "booking-message";
-    }
+        const heading = document.createElement("div");
+        heading.className = "booking-history-heading";
 
-    function updateSummary() {
-        const pickup = pickupInput.value;
-        const destination = destinationInput.value;
-        const date = dateInput.value;
-        const departure = departureInput.value;
-        const seats = Number(seatsInput.value);
-
-        const fare = calculateFare(pickup, destination);
-
-        document.getElementById("summary-route").textContent =
-            pickup && destination
-                ? `${pickup} → ${destination}`
-                : "Choose a pickup and destination";
-
-        document.getElementById("summary-date").textContent =
-            formatDate(date);
-
-        document.getElementById("summary-time").textContent =
-            departure || "Not selected";
-
-        document.getElementById("summary-seats").textContent = seats;
-
-        document.getElementById("summary-unit-fare").textContent =
-            "Rs. " + fare.toLocaleString("en-PK");
-
-        document.getElementById("summary-total").textContent =
-            "Rs. " + (fare * seats).toLocaleString("en-PK");
-    }
-
-    function setMinimumDate() {
-        const today = new Date();
-
-        const year = today.getFullYear();
-        const month = String(today.getMonth() + 1).padStart(2, "0");
-        const day = String(today.getDate()).padStart(2, "0");
-
-        dateInput.min = `${year}-${month}-${day}`;
-    }
-
-    function displayConfirmation(booking) {
-        document.getElementById("confirmation-reference").textContent =
-            booking.reference;
-
-        document.getElementById("confirmation-route").textContent =
+        const route = document.createElement("h3");
+        route.textContent =
             `${booking.pickup} → ${booking.destination}`;
 
-        document.getElementById("confirmation-date").textContent =
-            formatDate(booking.date);
+        const status = document.createElement("span");
+        status.className =
+            "booking-status status-" +
+            String(booking.status).toLowerCase();
 
-        document.getElementById("confirmation-time").textContent =
-            booking.departure;
+        status.textContent = booking.status;
 
-        document.getElementById("confirmation-seats").textContent =
-            booking.seats;
+        heading.append(route, status);
 
-        document.getElementById("confirmation-fare").textContent =
-            "Rs. " + booking.totalFare.toLocaleString("en-PK");
+        const reference = document.createElement("p");
+        reference.className = "booking-reference";
+        reference.textContent = "Reference: " + booking.reference;
 
-        confirmation.style.display = "block";
-        confirmation.scrollIntoView({
-            behavior: "smooth",
-            block: "nearest"
+        const details = document.createElement("div");
+        details.className = "booking-history-details";
+
+        const detailItems = [
+            ["Travel date", formatDate(booking.date)],
+            ["Departure", booking.departure],
+            ["Seats", booking.seats],
+            [
+                "Total fare",
+                "Rs. " + Number(booking.totalFare).toLocaleString("en-PK")
+            ]
+        ];
+
+        detailItems.forEach(function (item) {
+
+            const detail = document.createElement("div");
+
+            const label = document.createElement("span");
+            label.textContent = item[0];
+
+            const value = document.createElement("strong");
+            value.textContent = item[1];
+
+            detail.append(label, value);
+            details.appendChild(detail);
+
         });
+
+        card.append(heading, reference, details);
+
+        return card;
     }
 
-    [
-        pickupInput,
-        destinationInput,
-        dateInput,
-        departureInput,
-        seatsInput
-    ].forEach(function (field) {
-        field.addEventListener("change", function () {
-            clearMessage();
-            updateSummary();
+    function renderBookings() {
+
+        const bookings = getBookings();
+
+        const searchTerm = searchInput.value.trim().toLowerCase();
+        const selectedStatus = filterInput.value;
+
+        const filteredBookings = bookings.filter(function (booking) {
+
+            const searchableText = [
+                booking.reference,
+                booking.pickup,
+                booking.destination,
+                booking.departure
+            ].join(" ").toLowerCase();
+
+            const matchesSearch = searchableText.includes(searchTerm);
+
+            const matchesStatus =
+                selectedStatus === "all" ||
+                String(booking.status).toLowerCase() === selectedStatus;
+
+            return matchesSearch && matchesStatus;
+
         });
-    });
 
-    bookingForm.addEventListener("submit", function (event) {
-        event.preventDefault();
-        clearMessage();
+        bookingsList.replaceChildren();
 
-        if (!bookingForm.reportValidity()) {
-            return;
+        filteredBookings.forEach(function (booking) {
+            bookingsList.appendChild(createBookingCard(booking));
+        });
+
+        bookingCount.textContent =
+            `${filteredBookings.length} booking${filteredBookings.length === 1 ? "" : "s"}`;
+
+        emptyMessage.style.display =
+            filteredBookings.length === 0 ? "block" : "none";
+
+        if (bookings.length === 0) {
+            emptyMessage.textContent =
+                "You haven't made any bookings yet. Book a shuttle to get started.";
+        } else {
+            emptyMessage.textContent =
+                "No bookings match your search or selected filter.";
         }
+    }
 
-        const pickup = pickupInput.value;
-        const destination = destinationInput.value;
-        const date = dateInput.value;
-        const departure = departureInput.value;
-        const seats = Number(seatsInput.value);
+    searchInput.addEventListener("input", renderBookings);
+    filterInput.addEventListener("change", renderBookings);
 
-        if (pickup === destination) {
-            showError("Pickup and destination cannot be the same.");
-            return;
-        }
-
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-
-        const selectedDate = new Date(date + "T00:00:00");
-
-        if (selectedDate < today) {
-            showError("Please select today or a future date.");
-            return;
-        }
-
-        const farePerSeat = calculateFare(pickup, destination);
-
-        if (farePerSeat === 0) {
-            showError("This route is not available in the demo.");
-            return;
-        }
-
-        const totalFare = farePerSeat * seats;
-
-        const booking = {
-            reference: generateReference(),
-            pickup: pickup,
-            destination: destination,
-            date: date,
-            departure: departure,
-            seats: seats,
-            farePerSeat: farePerSeat,
-            totalFare: totalFare,
-            status: "Pending",
-            createdAt: new Date().toISOString()
-        };
-
-        try {
-            const bookings = getBookings();
-            bookings.push(booking);
-
-            localStorage.setItem(
-                STORAGE_KEY,
-                JSON.stringify(bookings)
-            );
-
-        } catch (error) {
-            showError("Unable to save booking in this browser.");
-            return;
-        }
-
-        displayConfirmation(booking);
-
-        message.textContent =
-            "Your booking has been saved in this browser.";
-
-        message.className = "booking-message success";
-
-        bookingForm.reset();
-        seatsInput.value = "1";
-        updateSummary();
-    });
-
-    setMinimumDate();
-    updateSummary();
+    renderBookings();
 
 });
