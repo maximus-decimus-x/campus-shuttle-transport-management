@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -18,6 +17,7 @@
     <link rel="stylesheet" href="../../css/components.css">
     <link rel="stylesheet" href="../../css/responsive.css">
     <link rel="stylesheet" href="../../css/student.css">
+    <link rel="stylesheet" href="../../css/booking.css">
 
 </head>
 
@@ -51,9 +51,7 @@
                 </li>
 
                 <li>
-                    <a href="bookings.html" class="active">
-                        My Bookings
-                    </a>
+                    <a href="bookings.html" class="active">My Bookings</a>
                 </li>
 
                 <li>
@@ -87,133 +85,85 @@
 
             <section class="student-heading">
 
-                <h1>Your shuttle reservations.</h1>
+                <h1>Your shuttle reservations</h1>
 
                 <p>
-                    Review your booked trips and their reservation status.
+                    View and track the shuttle journeys you have booked.
+                </p>
+
+                <div style="margin-top: 20px;">
+                    <a href="book-shuttle.html" class="btn btn-primary">
+                        Book a shuttle
+                    </a>
+                </div>
+
+            </section>
+
+
+            <!-- Booking Filters -->
+
+            <section class="student-section">
+
+                <div class="bookings-toolbar">
+
+                    <div class="booking-field">
+                        <label for="booking-search">Search bookings</label>
+
+                        <input
+                            type="search"
+                            id="booking-search"
+                            placeholder="Search by reference or route">
+                    </div>
+
+                    <div class="booking-field">
+                        <label for="booking-filter">Filter by status</label>
+
+                        <select id="booking-filter">
+                            <option value="all">All bookings</option>
+                            <option value="pending">Pending</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Booking List -->
+
+            <section class="student-section">
+
+                <div class="student-section-header">
+                    <h2>Reservation history</h2>
+                    <span id="booking-count">0 bookings</span>
+                </div>
+
+                <div id="bookings-list" class="bookings-list">
+
+                    <!-- Bookings are inserted here by bookings.js -->
+
+                </div>
+
+                <p
+                    id="bookings-empty"
+                    class="bookings-empty"
+                    style="display: none;">
+
+                    No bookings found. Book a shuttle to see your
+                    reservations here.
+
                 </p>
 
             </section>
 
 
-            <div class="student-notice">
-                The records below are sample data for frontend testing.
-                Actual reservations will appear after database integration.
-            </div>
-
-
-            <section class="student-section">
-
-                <div class="student-controls">
-
-                    <input
-                        type="search"
-                        id="booking-search"
-                        placeholder="Search routes or booking IDs"
-                        aria-label="Search bookings">
-
-                    <select id="booking-filter"
-                        aria-label="Filter bookings by status">
-
-                        <option value="all">All statuses</option>
-                        <option value="pending">Pending</option>
-                        <option value="completed">Completed</option>
-                        <option value="cancelled">Cancelled</option>
-
-                    </select>
-
-                </div>
-
-
-                <div class="table-wrapper">
-
-                    <table class="data-table" id="booking-table">
-
-                        <thead>
-
-                            <tr>
-                                <th>Booking ID</th>
-                                <th>Route</th>
-                                <th>Date</th>
-                                <th>Departure</th>
-                                <th>Vehicle</th>
-                                <th>Status</th>
-                            </tr>
-
-                        </thead>
-
-
-                        <tbody>
-
-                            <tr data-status="pending">
-
-                                <td><strong>BK-001</strong></td>
-
-                                <td>Campus – Gulberg</td>
-
-                                <td>Sample date</td>
-
-                                <td>08:00 AM</td>
-
-                                <td>BUS-01</td>
-
-                                <td>
-                                    <span class="status status-pending">
-                                        Pending
-                                    </span>
-                                </td>
-
-                            </tr>
-
-
-                            <tr data-status="completed">
-
-                                <td><strong>BK-002</strong></td>
-
-                                <td>Campus – DHA</td>
-
-                                <td>Sample date</td>
-
-                                <td>09:00 AM</td>
-
-                                <td>BUS-02</td>
-
-                                <td>
-                                    <span class="status status-completed">
-                                        Completed
-                                    </span>
-                                </td>
-
-                            </tr>
-
-
-                            <tr data-status="cancelled">
-
-                                <td><strong>BK-003</strong></td>
-
-                                <td>Campus – Model Town</td>
-
-                                <td>Sample date</td>
-
-                                <td>10:00 AM</td>
-
-                                <td>BUS-03</td>
-
-                                <td>
-                                    <span class="status status-cancelled">
-                                        Cancelled
-                                    </span>
-                                </td>
-
-                            </tr>
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-
-            </section>
+            <p class="demo-note">
+                These reservations are stored locally in this browser
+                for demonstration. They are not yet saved in the
+                university database.
+            </p>
 
         </main>
 
@@ -221,7 +171,7 @@
 
 
     <script src="../../js/main.js"></script>
-    <script src="../../js/student.js"></script>
+    <script src="../../js/bookings.js"></script>
 
 </body>
 
