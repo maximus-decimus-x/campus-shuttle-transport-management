@@ -391,3 +391,166 @@
         flex-direction: column;
     }
 }
+
+/* =====================================
+   ADMIN BUS MANAGEMENT
+===================================== */
+
+.admin-form {
+    padding: 22px;
+    background: #FFFFFF;
+    border: 1px solid #E1E6DF;
+    border-radius: 7px;
+}
+
+.admin-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.admin-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.admin-form-group label,
+.admin-search label {
+    color: #263D31;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.admin-form-group input,
+.admin-form-group select,
+.admin-search input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #D5DDD5;
+    border-radius: 5px;
+    background: #FFFFFF;
+    color: #263D31;
+    font: inherit;
+    font-size: 14px;
+}
+
+.admin-form-group input:focus,
+.admin-form-group select:focus,
+.admin-search input:focus {
+    outline: 2px solid #344F40;
+    outline-offset: 2px;
+}
+
+.admin-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.admin-primary-button,
+.admin-secondary-button,
+.admin-edit-button,
+.admin-delete-button {
+    min-height: 40px;
+    padding: 9px 14px;
+    border: 0;
+    border-radius: 5px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.admin-primary-button {
+    background: #263D31;
+    color: #FFFFFF;
+}
+
+.admin-primary-button:hover {
+    background: #344F40;
+}
+
+.admin-secondary-button {
+    background: #EDF2ED;
+    color: #263D31;
+}
+
+.admin-edit-button {
+    background: #EDF2ED;
+    color: #263D31;
+}
+
+.admin-delete-button {
+    background: #FCEDEC;
+    color: #963D35;
+}
+
+.admin-edit-button:hover {
+    background: #DCE8DC;
+}
+
+.admin-delete-button:hover {
+    background: #F6DAD7;
+}
+
+.admin-primary-button:focus-visible,
+.admin-secondary-button:focus-visible,
+.admin-edit-button:focus-visible,
+.admin-delete-button:focus-visible {
+    outline: 3px solid #C16D4A;
+    outline-offset: 3px;
+}
+
+.admin-form-message {
+    margin: 14px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.admin-form-message.success {
+    color: #285C39;
+}
+
+.admin-form-message.error {
+    color: #963D35;
+}
+
+.admin-search {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 460px;
+    margin-bottom: 16px;
+}
+
+.admin-table-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.admin-table-actions button {
+    white-space: nowrap;
+}
+
+@media (max-width: 650px) {
+    .admin-form {
+        padding: 16px;
+    }
+
+    .admin-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-form-actions {
+        flex-direction: column;
+    }
+
+    .admin-primary-button,
+    .admin-secondary-button {
+        width: 100%;
+    }
+}
