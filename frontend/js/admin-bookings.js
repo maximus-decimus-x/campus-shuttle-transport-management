@@ -22,44 +22,32 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let bookings = [];
 
-    // Read the first available property from a list of possible names.
-    function getValue(object, possibleKeys, fallback = "Not provided") {
-        for (const key of possibleKeys) {
-            if (
-                object[key] !== undefined &&
-                object[key] !== null &&
-                object[key] !== ""
-            ) {
-                return object[key];
+    function loadBookings() {
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            const parsed = saved ? JSON.parse(saved) : [];
+
+            if (!Array.isArray(parsed)) {
+                throw new Error("Invalid booking data.");
             }
+
+            bookings = parsed;
+        } catch (error) {
+            console.error("Could not load bookings:", error);
+            bookings = [];
+            showMessage("Could not load booking records.", "error");
         }
-
-        return fallback;
     }
 
-    function getBookingStatus(booking) {
-        const value = getValue(
-            booking,
-            ["status", "bookingStatus", "booking_status"],
-            "Pending"
-        );
-
-        return String(value);
-    }
-
-    function getStatusKey(booking) {
-        if ("bookingStatus" in booking) return "bookingStatus";
-        if ("booking_status" in booking) return "booking_status";
-
-        return "status";
-    }
-
-    function getBookingReference(booking, index) {
-        return getValue(
-            booking,
-            ["reference", "bookingId", "booking_id", "id"],
-            `BOOKING-${index + 1}`
-        );
+    function saveBookings() {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+            return true;
+        } catch (error) {
+            console.error("Could not save bookings:", error);
+            showMessage("Could not save changes to browser storage.", "error");
+            return false;
+        }
     }
 
     function showMessage(text, type) {
@@ -72,69 +60,19 @@ document.addEventListener("DOMContentLoaded", () => {
         message.className = "admin-form-message";
     }
 
-    function loadBookings() {
-        try {
-            const savedBookings = localStorage.getItem(STORAGE_KEY);
+    function formatDate(date) {
+        if (!date) return "Not provided";
 
-            if (savedBookings === null) {
-                bookings = [];
-                saveBookings();
-                return;
-            }
+        const parts = String(date).split("-");
 
-            const parsedBookings = JSON.parse(savedBookings);
+        if (parts.length !== 3) return date;
 
-            if (!Array.isArray(parsedBookings)) {
-                throw new Error("Booking data is not an array.");
-            }
-
-            bookings = parsedBookings;
-
-        } catch (error) {
-            console.error("Could not load bookings:", error);
-            bookings = [];
-
-            showMessage(
-                "Could not load booking records. Check browser storage.",
-                "error"
-            );
-        }
-    }
-
-    function saveBookings() {
-        try {
-            localStorage.setItem(
-                STORAGE_KEY,
-                JSON.stringify(bookings)
-            );
-
-            return true;
-
-        } catch (error) {
-            console.error("Could not save bookings:", error);
-
-            showMessage(
-                "Could not save changes. Browser storage may be unavailable.",
-                "error"
-            );
-
-            return false;
-        }
-    }
-
-    function normalizeStatus(status) {
-        const normalized = String(status).trim().toLowerCase();
-
-        const matchingStatus = statusOptions.find(
-            option => option.toLowerCase() === normalized
-        );
-
-        return matchingStatus || "Pending";
+        return `${parts[2]}/${parts[1]}/${parts[0]}`;
     }
 
     function createCell(value) {
         const cell = document.createElement("td");
-        cell.textContent = value;
+        cell.textContent = value ?? "Not provided";
         return cell;
     }
 
@@ -144,115 +82,58 @@ document.addEventListener("DOMContentLoaded", () => {
         const query = searchInput.value.trim().toLowerCase();
         const selectedStatus = statusFilter.value;
 
-        const filteredBookings = bookings.filter((booking, index) => {
+        const filteredBookings = bookings
+            .map((booking, index) => ({ booking, index }))
+            .filter(({ booking }) => {
 
-            const reference = getBookingReference(booking, index);
+                const searchableText = [
+                    booking.reference,
+                    booking.pickup,
+                    booking.destination,
+                    booking.date,
+                    booking.departure,
+                    booking.status
+                ].join(" ").toLowerCase();
 
-            const student = getValue(
-                booking,
-                ["studentName", "student_name", "name", "student"],
-                "Not provided"
-            );
+                const matchesSearch = searchableText.includes(query);
 
-            const route = getValue(
-                booking,
-                ["routeName", "route_name", "route"],
-                "Not provided"
-            );
+                const matchesStatus =
+                    selectedStatus === "All" ||
+                    String(booking.status || "Pending").toLowerCase() ===
+                    selectedStatus.toLowerCase();
 
-            const pickup = getValue(
-                booking,
-                ["pickup", "pickupLocation", "pickup_location", "start"],
-                "Not provided"
-            );
-
-            const destination = getValue(
-                booking,
-                ["destination", "dropoff", "dropoffLocation", "dropoff_location"],
-                "Not provided"
-            );
-
-            const travelDate = getValue(
-                booking,
-                ["date", "travelDate", "travel_date", "bookingDate"],
-                "Not provided"
-            );
-
-            const status = getBookingStatus(booking);
-
-            const searchableText = [
-                reference,
-                student,
-                route,
-                pickup,
-                destination,
-                travelDate,
-                status
-            ].join(" ").toLowerCase();
-
-            const matchesSearch = searchableText.includes(query);
-
-            const matchesStatus =
-                selectedStatus === "All" ||
-                normalizeStatus(status) === selectedStatus;
-
-            return matchesSearch && matchesStatus;
-        });
+                return matchesSearch && matchesStatus;
+            });
 
         emptyMessage.hidden = filteredBookings.length !== 0;
 
-        filteredBookings.forEach(booking => {
-
-            const originalIndex = bookings.indexOf(booking);
+        filteredBookings.forEach(({ booking, index }) => {
 
             const row = document.createElement("tr");
 
-            const reference = getBookingReference(booking, originalIndex);
-
-            const student = getValue(
-                booking,
-                ["studentName", "student_name", "name", "student"]
-            );
-
-            const route = getValue(
-                booking,
-                ["routeName", "route_name", "route"]
-            );
-
-            const pickup = getValue(
-                booking,
-                ["pickup", "pickupLocation", "pickup_location", "start"]
-            );
-
-            const destination = getValue(
-                booking,
-                ["destination", "dropoff", "dropoffLocation", "dropoff_location"]
-            );
-
-            const travelDate = getValue(
-                booking,
-                ["date", "travelDate", "travel_date", "bookingDate"]
-            );
-
-            const currentStatus = getBookingStatus(booking);
-            const normalizedStatus = normalizeStatus(currentStatus);
-
             row.append(
-                createCell(reference),
-                createCell(student),
-                createCell(route),
-                createCell(pickup),
-                createCell(destination),
-                createCell(travelDate)
+                createCell(booking.reference),
+                createCell(`${booking.pickup || "Not provided"} → ${booking.destination || "Not provided"}`),
+                createCell(booking.pickup),
+                createCell(booking.destination),
+                createCell(formatDate(booking.date)),
+                createCell(booking.departure),
+                createCell(booking.seats),
+                createCell(
+                    booking.totalFare !== undefined
+                        ? "Rs. " + Number(booking.totalFare).toLocaleString("en-PK")
+                        : "Not provided"
+                )
             );
 
-            // Status display
+            // Booking status
             const statusCell = document.createElement("td");
             const statusBadge = document.createElement("span");
 
+            const currentStatus = booking.status || "Pending";
+
             statusBadge.className =
-                "admin-booking-status " +
-                normalizedStatus.toLowerCase();
+                "admin-booking-status " + currentStatus.toLowerCase();
 
             statusBadge.textContent = currentStatus;
 
@@ -268,14 +149,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
             statusOptions.forEach(option => {
                 const optionElement = document.createElement("option");
-
                 optionElement.value = option;
                 optionElement.textContent = option;
-
                 statusSelect.appendChild(optionElement);
             });
 
-            statusSelect.value = normalizedStatus;
+            statusSelect.value = statusOptions.includes(currentStatus)
+                ? currentStatus
+                : "Pending";
 
             const updateButton = document.createElement("button");
             updateButton.type = "button";
@@ -283,7 +164,7 @@ document.addEventListener("DOMContentLoaded", () => {
             updateButton.textContent = "Update";
 
             updateButton.addEventListener("click", () => {
-                updateBookingStatus(originalIndex, statusSelect.value);
+                updateBookingStatus(index, statusSelect.value);
             });
 
             const deleteButton = document.createElement("button");
@@ -292,16 +173,12 @@ document.addEventListener("DOMContentLoaded", () => {
             deleteButton.textContent = "Delete";
 
             deleteButton.addEventListener("click", () => {
-                deleteBooking(originalIndex);
+                deleteBooking(index);
             });
 
-            actionCell.append(
-                statusSelect,
-                updateButton,
-                deleteButton
-            );
-
+            actionCell.append(statusSelect, updateButton, deleteButton);
             row.appendChild(actionCell);
+
             tableBody.appendChild(row);
         });
     }
@@ -316,9 +193,7 @@ document.addEventListener("DOMContentLoaded", () => {
             booking => ({ ...booking })
         );
 
-        const statusKey = getStatusKey(bookings[index]);
-
-        bookings[index][statusKey] = newStatus;
+        bookings[index].status = newStatus;
 
         if (!saveBookings()) {
             bookings = previousBookings;
@@ -332,19 +207,13 @@ document.addEventListener("DOMContentLoaded", () => {
     function deleteBooking(index) {
         const booking = bookings[index];
 
-        if (!booking) {
-            return;
-        }
-
-        const reference = getBookingReference(booking, index);
+        if (!booking) return;
 
         const confirmed = window.confirm(
-            `Are you sure you want to delete booking ${reference}?`
+            `Delete booking ${booking.reference || ""}?`
         );
 
-        if (!confirmed) {
-            return;
-        }
+        if (!confirmed) return;
 
         const previousBookings = [...bookings];
 
@@ -367,6 +236,14 @@ document.addEventListener("DOMContentLoaded", () => {
     statusFilter.addEventListener("change", () => {
         clearMessage();
         renderBookings();
+    });
+
+    // Refresh when bookings change in another browser tab.
+    window.addEventListener("storage", event => {
+        if (event.key === STORAGE_KEY) {
+            loadBookings();
+            renderBookings();
+        }
     });
 
     if (menuToggle && adminNav) {

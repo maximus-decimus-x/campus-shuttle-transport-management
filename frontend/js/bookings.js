@@ -135,6 +135,13 @@ document.addEventListener("DOMContentLoaded", function () {
     searchInput.addEventListener("input", renderBookings);
     filterInput.addEventListener("change", renderBookings);
 
+
+window.addEventListener("storage", function (event) {
+    if (event.key === STORAGE_KEY) {
+        renderBookings();
+    }
+});
+
     renderBookings();
 
 });
