@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Shuttle | Campus Shuttle</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
+    <link rel="stylesheet" href="../../css/student.css">
+    <link rel="stylesheet" href="../../css/booking.css">
+</head>
+
+<body class="booking-page">
+
+    <header class="booking-header">
+        <div class="booking-header-inner">
+            <a href="../../index.html" class="booking-brand">
+                Campus Shuttle
+            </a>
+
+            <a href="dashboard.html" class="booking-back">
+                Back to dashboard
+            </a>
+        </div>
+    </header>
+
+    <main class="booking-container">
+
+        <section class="booking-heading">
+            <h1>Book your shuttle</h1>
+            <p>Select your route and departure details to reserve a seat.</p>
+        </section>
+
+        <div class="booking-layout">
+
+            <!-- Booking form -->
+            <section class="booking-card">
+
+                <h2>Journey details</h2>
+
+                <form id="booking-form" class="booking-form">
+
+                    <div class="booking-field">
+                        <label for="pickup">Pickup location</label>
+
+                        <select id="pickup" name="pickup" required>
+                            <option value="">Select pickup location</option>
+                            <option value="Main Campus">Main Campus</option>
+                            <option value="Gulberg">Gulberg</option>
+                            <option value="Johar Town">Johar Town</option>
+                            <option value="Model Town">Model Town</option>
+                        </select>
+                    </div>
+
+                    <div class="booking-field">
+                        <label for="destination">Destination</label>
+
+                        <select id="destination" name="destination" required>
+                            <option value="">Select destination</option>
+                            <option value="Main Campus">Main Campus</option>
+                            <option value="Gulberg">Gulberg</option>
+                            <option value="Johar Town">Johar Town</option>
+                            <option value="Model Town">Model Town</option>
+                        </select>
+                    </div>
+
+                    <hr class="booking-divider">
+
+                    <div class="booking-field-row">
+
+                        <div class="booking-field">
+                            <label for="travel-date">Travel date</label>
+                            <input
+                                type="date"
+                                id="travel-date"
+                                name="travel-date"
+                                required
+                            >
+                        </div>
+
+                        <div class="booking-field">
+                            <label for="departure">Departure time</label>
+
+                            <select id="departure" name="departure" required>
+                                <option value="">Select departure</option>
+                                <option value="07:30 AM">07:30 AM</option>
+                                <option value="09:00 AM">09:00 AM</option>
+                                <option value="12:30 PM">12:30 PM</option>
+                                <option value="03:00 PM">03:00 PM</option>
+                                <option value="05:00 PM">05:00 PM</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="booking-field">
+                        <label for="seats">Number of seats</label>
+
+                        <select id="seats" name="seats" required>
+                            <option value="1">1 seat</option>
+                            <option value="2">2 seats</option>
+                            <option value="3">3 seats</option>
+                            <option value="4">4 seats</option>
+                        </select>
+
+                        <small>Maximum 4 seats per booking in this demo.</small>
+                    </div>
+
+                    <button type="submit" class="booking-button">
+                        Confirm booking
+                    </button>
+
+                </form>
+
+                <div
+                    id="booking-message"
+                    class="booking-message"
+                    role="status"
+                    aria-live="polite">
+                </div>
+
+                <section
+                    id="booking-confirmation"
+                    class="booking-confirmation"
+                    aria-live="polite">
+
+                    <h3>Booking confirmed</h3>
+
+                    <p>
+                        Your demo booking reference:
+                        <strong id="confirmation-reference"></strong>
+                    </p>
+
+                    <p>
+                        Route:
+                        <strong id="confirmation-route"></strong>
+                    </p>
+
+                    <p>
+                        Date:
+                        <strong id="confirmation-date"></strong>
+                    </p>
+
+                    <p>
+                        Departure:
+                        <strong id="confirmation-time"></strong>
+                    </p>
+
+                    <p>
+                        Seats:
+                        <strong id="confirmation-seats"></strong>
+                    </p>
+
+                    <p>
+                        Estimated fare:
+                        <strong id="confirmation-fare"></strong>
+                    </p>
+
+                    <p>
+                        This confirmation is temporary. Connect the backend
+                        to save bookings permanently.
+                    </p>
+
+                </section>
+
+            </section>
+
+            <!-- Booking summary -->
+            <aside class="booking-summary">
+
+                <h2>Booking summary</h2>
+
+                <div class="summary-route">
+                    <p>Your selected journey</p>
+                    <strong id="summary-route">
+                        Choose a pickup and destination
+                    </strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Travel date</span>
+                    <strong id="summary-date">Not selected</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Departure</span>
+                    <strong id="summary-time">Not selected</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Seats</span>
+                    <strong id="summary-seats">1</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Fare per seat</span>
+                    <strong id="summary-unit-fare">Rs. 0</strong>
+                </div>
+
+                <div class="summary-total">
+                    <span>Total fare</span>
+                    <strong id="summary-total">Rs. 0</strong>
+                </div>
+
+                <p class="booking-note">
+                    Fares shown are sample values for the frontend demo.
+                    Actual prices and seat availability will come from
+                    the backend.
+                </p>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <script src="../../js/booking.js"></script>
+
+</body>
+</html>
