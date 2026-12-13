@@ -554,3 +554,69 @@
         width: 100%;
     }
 }
+
+
+/* Driver Management */
+
+.admin-form select,
+.admin-form input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.admin-form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #46544B;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.admin-form-group input,
+.admin-form-group select {
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #E1E6DF;
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #17251E;
+    font: inherit;
+}
+
+.admin-form-group input:focus,
+.admin-form-group select:focus {
+    outline: 2px solid #263D31;
+    outline-offset: 1px;
+}
+
+.admin-driver-status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.admin-driver-status.active {
+    background: #E5EFE8;
+    color: #263D31;
+}
+
+.admin-driver-status.inactive {
+    background: #F2E9E5;
+    color: #8A4935;
+}
+
+@media (max-width: 650px) {
+    .admin-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-table-wrapper {
+        overflow-x: auto;
+    }
+
+    .admin-table {
+        min-width: 850px;
+    }
+}

@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver Management | Campus Shuttle</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
+    <link rel="stylesheet" href="../../css/admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <aside class="admin-sidebar" id="admin-nav">
+        <div class="admin-brand">
+            <h2>Campus Shuttle</h2>
+            <p>Administration</p>
+        </div>
+
+        <nav class="admin-sidebar-nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="buses.html">Bus Management</a>
+            <a href="drivers.html" class="active">Driver Management</a>
+            <a href="routes.html">Route Management</a>
+            <a href="bookings.html">Booking Management</a>
+        </nav>
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+            <button type="button" class="admin-menu-toggle" id="admin-menu-toggle"
+                    aria-label="Toggle navigation">
+                ☰
+            </button>
+            <div>
+                <h1>Driver Management</h1>
+                <p>Manage driver records and availability.</p>
+            </div>
+        </header>
+
+        <section class="admin-content">
+
+            <section class="admin-panel">
+                <div class="admin-panel-header">
+                    <h2 id="driver-form-heading">Add New Driver</h2>
+                    <p>Enter the driver's details below.</p>
+                </div>
+
+                <form id="driver-form" class="admin-form">
+                    <input type="hidden" id="original-driver-id">
+
+                    <div class="admin-form-grid">
+
+                        <div class="admin-form-group">
+                            <label for="driver-id">Driver ID</label>
+                            <input type="text" id="driver-id"
+                                   placeholder="e.g. DRV-004" required>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="driver-name">Full Name</label>
+                            <input type="text" id="driver-name"
+                                   placeholder="Enter full name" required>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="driver-phone">Phone Number</label>
+                            <input type="tel" id="driver-phone"
+                                   placeholder="e.g. 03001234567" required>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="driver-email">Email Address</label>
+                            <input type="email" id="driver-email"
+                                   placeholder="driver@example.com" required>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="driver-license">License Number</label>
+                            <input type="text" id="driver-license"
+                                   placeholder="Enter license number" required>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="driver-status">Status</label>
+                            <select id="driver-status" required>
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="admin-form-actions">
+                        <button type="submit" class="admin-primary-button"
+                                id="driver-submit-button">
+                            Add Driver
+                        </button>
+
+                        <button type="button" class="admin-secondary-button"
+                                id="driver-cancel-edit" hidden>
+                            Cancel
+                        </button>
+                    </div>
+
+                    <p id="driver-form-message" class="admin-form-message"
+                       aria-live="polite"></p>
+                </form>
+            </section>
+
+            <section class="admin-panel">
+                <div class="admin-panel-header">
+                    <h2>Registered Drivers</h2>
+                    <p>Search and manage existing driver records.</p>
+                </div>
+
+                <div class="admin-search">
+                    <input type="search" id="driver-search"
+                           placeholder="Search by ID, name, phone or license">
+                </div>
+
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Driver ID</th>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>License</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="driver-table-body"></tbody>
+                    </table>
+                </div>
+
+                <p id="driver-empty-message" class="admin-empty-message" hidden>
+                    No drivers found.
+                </p>
+            </section>
+
+        </section>
+    </main>
+</div>
+
+<script src="../../js/drivers.js"></script>
+</body>
+</html>
