@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Management | Campus Shuttle</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
+    <link rel="stylesheet" href="../../css/admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <aside class="admin-sidebar" id="admin-nav">
+        <div class="admin-brand">
+            <h2>Campus Shuttle</h2>
+            <p>Administration</p>
+        </div>
+
+        <nav class="admin-sidebar-nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="buses.html">Bus Management</a>
+            <a href="drivers.html">Driver Management</a>
+            <a href="routes.html">Route Management</a>
+            <a href="bookings.html" class="active">Booking Management</a>
+        </nav>
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+            <button type="button" class="admin-menu-toggle"
+                    id="admin-menu-toggle" aria-label="Toggle navigation">
+                ☰
+            </button>
+
+            <div>
+                <h1>Booking Management</h1>
+                <p>Review and manage student shuttle bookings.</p>
+            </div>
+        </header>
+
+        <section class="admin-content">
+
+            <section class="admin-panel">
+                <div class="admin-panel-header">
+                    <h2>Booking Records</h2>
+                    <p>Review booking requests and update their status.</p>
+                </div>
+
+                <div class="admin-booking-filters">
+
+                    <div class="admin-search">
+                        <input type="search" id="booking-search"
+                               placeholder="Search bookings">
+                    </div>
+
+                    <div class="admin-booking-filter">
+                        <label for="booking-status-filter">Booking Status</label>
+                        <select id="booking-status-filter">
+                            <option value="All">All Bookings</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Approved">Approved</option>
+                            <option value="Rejected">Rejected</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Reference</th>
+                                <th>Student</th>
+                                <th>Route</th>
+                                <th>Pickup</th>
+                                <th>Destination</th>
+                                <th>Travel Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="admin-booking-table-body"></tbody>
+                    </table>
+                </div>
+
+                <p id="admin-booking-empty" class="admin-empty-message" hidden>
+                    No bookings found.
+                </p>
+
+                <p id="admin-booking-message"
+                   class="admin-form-message"
+                   aria-live="polite"></p>
+
+            </section>
+
+        </section>
+    </main>
+</div>
+
+<script src="../../js/admin-bookings.js"></script>
+</body>
+</html>
