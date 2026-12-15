@@ -165,11 +165,11 @@ All resource endpoints require authentication. The resource name is one of the f
 For each resource:
 
 ```text
-GET    /api/{resource}?page=1&limit=20&search=term
-GET    /api/{resource}/:id
-POST   /api/{resource}
-PATCH  /api/{resource}/:id
-DELETE /api/{resource}/:id
+GET    /api/resources/{resource}
+GET    /api/resources/{resource}/:id
+POST   /api/resources/{resource}
+PATCH  /api/resources/{resource}/:id
+DELETE /api/resources/{resource}/:id
 ```
 
 List endpoints support `page`, `limit` (maximum 100), `search`, `sort`, `order`, and applicable `status`, `routeid`, `tripsid`, and `vehicleid` filters. Sorting is restricted to columns defined for that resource.
@@ -194,7 +194,12 @@ curl -X POST http://localhost:4000/api/routes \
 Create a booking (the API assigns `userid` from the authenticated user):
 
 ```json
-{ "seatsbooked": 1, "tripsid": 1 }
+{
+  "seatsbooked": 1,
+  "tripsid": 1,
+  "passengerid": 1,
+  "status": "Confirmed"
+}
 ```
 
 ## Roles and record access
