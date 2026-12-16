@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bus Management | Campus Shuttle</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
+    <link rel="stylesheet" href="../../css/admin.css">
+
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <aside class="admin-sidebar">
+
+            <a href="../../index.html" class="logo">
+                <span class="logo-mark">C</span>
+                <span>Campus Shuttle</span>
+            </a>
+
+            <p class="admin-sidebar-heading">Administration</p>
+
+            <button
+                class="admin-menu-toggle"
+                id="admin-menu-toggle"
+                aria-expanded="false"
+                aria-controls="admin-nav">
+                Menu
+            </button>
+
+            <ul class="admin-nav" id="admin-nav">
+
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="buses.html" class="active">Bus management</a></li>
+                <li><a href="drivers.html">Driver management</a></li>
+                <li><a href="routes.html">Route management</a></li>
+                <li><a href="bookings.html">Booking management</a></li>
+
+            </ul>
+
+            <div class="admin-sidebar-footer">
+                <a href="../../index.html">Back to website</a>
+                <a href="#" id="logout-button" style="display: block; margin-top: 10px;">
+                    Sign out
+                </a>
+            </div>
+
+        </aside>
+
+
+        <main class="admin-main">
+
+            <header class="admin-topbar">
+
+                <h2>Bus management</h2>
+
+                <div class="admin-user-details">
+                    <strong>Administrator</strong>
+                    <span>System administrator</span>
+                </div>
+
+            </header>
+
+
+            <section class="admin-heading">
+
+                <h1>Manage buses</h1>
+
+                <p>
+                    Add buses, update their information and
+                    manage their availability.
+                </p>
+
+            </section>
+
+
+            <!-- Bus Form -->
+
+            <section class="admin-section">
+
+                <div class="admin-section-header">
+                    <h2 id="bus-form-heading">Add a bus</h2>
+                </div>
+
+                <form id="bus-form" class="admin-form">
+
+                    <input type="hidden" id="original-bus-id">
+
+                    <div class="admin-form-grid">
+
+                        <div class="admin-form-group">
+                            <label for="bus-id">Bus ID</label>
+                            <input
+                                type="text"
+                                id="bus-id"
+                                placeholder="Auto-assigned"
+                                readonly>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="bus-registration">Registration number</label>
+                            <input
+                                type="text"
+                                id="bus-registration"
+                                placeholder="Example: LEA-1234"
+                                required>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="bus-type">Vehicle type</label>
+                            <input
+                                type="text"
+                                id="bus-type"
+                                value="Bus"
+                                placeholder="Example: Bus"
+                                required>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="bus-capacity">Seating capacity</label>
+                            <input
+                                type="number"
+                                id="bus-capacity"
+                                min="1"
+                                max="100"
+                                placeholder="Example: 30"
+                                required>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="bus-status">Bus status</label>
+                            <select id="bus-status" required>
+                                <option value="Active">Active</option>
+                                <option value="Available">Available</option>
+                                <option value="Unavailable">Unavailable</option>
+                                <option value="Maintenance">Maintenance</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="admin-form-actions">
+
+                        <button type="submit" class="admin-primary-button" id="bus-submit-button">
+                            Add bus
+                        </button>
+
+                        <button
+                            type="button"
+                            class="admin-secondary-button"
+                            id="bus-cancel-edit"
+                            hidden>
+                            Cancel editing
+                        </button>
+
+                    </div>
+
+                    <p
+                        class="admin-form-message"
+                        id="bus-form-message"
+                        role="status"
+                        aria-live="polite">
+                    </p>
+
+                </form>
+
+            </section>
+
+
+            <!-- Bus List -->
+
+            <section class="admin-section">
+
+                <div class="admin-section-header">
+                    <h2>Registered buses</h2>
+                </div>
+
+                <div class="admin-search">
+                    <label for="bus-search">Search buses</label>
+
+                    <input
+                        type="search"
+                        id="bus-search"
+                        placeholder="Search by bus ID or registration number">
+                </div>
+
+                <div class="admin-table-wrapper">
+
+                    <table class="admin-table">
+
+                        <thead>
+                            <tr>
+                                <th>Bus ID</th>
+                                <th>Registration</th>
+                                <th>Capacity</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="bus-table-body">
+                            <!-- Generated by buses.js -->
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p class="admin-empty" id="bus-empty-message" hidden>
+                    No buses found.
+                </p>
+
+            </section>
+
+
+            <p class="admin-demo-note">
+                Vehicle records are stored in the PostgreSQL database via the backend API.
+            </p>
+
+        </main>
+
+    </div>
+
+
+    <script src="../../js/api.js"></script>
+    <script src="../../js/buses.js"></script>
+
+</body>
+
+</html>

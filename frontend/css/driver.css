@@ -1,0 +1,474 @@
+/* =====================================
+   DRIVER PORTAL
+===================================== */
+
+.driver-layout {
+    min-height: 100vh;
+    display: flex;
+    background: #F7F8F5;
+    color: #17251E;
+    font-family: "DM Sans", Arial, sans-serif;
+}
+
+.driver-sidebar {
+    width: 250px;
+    min-width: 250px;
+    min-height: 100vh;
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+    background: #FFFFFF;
+    border-right: 1px solid #E1E6DF;
+}
+
+.driver-sidebar .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #263D31;
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.driver-sidebar-heading {
+    margin: 38px 0 14px;
+    color: #78847C;
+    font-size: 14px;
+}
+
+.driver-nav {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.driver-nav li {
+    margin-bottom: 6px;
+}
+
+.driver-nav a {
+    display: block;
+    padding: 12px;
+    border-radius: 5px;
+    color: #46544B;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.driver-nav a:hover,
+.driver-nav a.active {
+    background: #EDF2ED;
+    color: #263D31;
+    font-weight: 600;
+}
+
+.driver-sidebar-footer {
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid #E1E6DF;
+}
+
+.driver-sidebar-footer a {
+    color: #46544B;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.driver-main {
+    flex: 1;
+    min-width: 0;
+    padding: 0 36px 40px;
+}
+
+.driver-topbar {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-bottom: 1px solid #E1E6DF;
+}
+
+.driver-topbar h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.driver-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.driver-user-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: right;
+}
+
+.driver-user-details strong {
+    color: #263D31;
+    font-size: 14px;
+}
+
+.driver-user-details span {
+    color: #78847C;
+    font-size: 12px;
+}
+
+.driver-heading {
+    padding: 34px 0 28px;
+}
+
+.driver-heading h1 {
+    margin: 0 0 10px;
+    color: #17251E;
+    font-size: clamp(26px, 3vw, 34px);
+    line-height: 1.25;
+}
+
+.driver-heading p {
+    margin: 0;
+    color: #78847C;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.driver-section {
+    margin-bottom: 32px;
+}
+
+.driver-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.driver-section-header h2 {
+    margin: 0;
+    color: #263D31;
+    font-size: 20px;
+}
+
+.driver-demo-note {
+    margin-top: 28px;
+    color: #78847C;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Summary cards */
+
+.driver-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.driver-summary-card {
+    padding: 20px;
+    background: #FFFFFF;
+    border: 1px solid #E1E6DF;
+    border-radius: 7px;
+}
+
+.driver-summary-card span {
+    display: block;
+    margin-bottom: 12px;
+    color: #78847C;
+    font-size: 13px;
+}
+
+.driver-summary-card strong {
+    display: block;
+    color: #263D31;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* Trip cards */
+
+.driver-trip-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.driver-trip-card {
+    padding: 22px;
+    background: #FFFFFF;
+    border: 1px solid #E1E6DF;
+    border-radius: 7px;
+}
+
+.driver-trip-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.driver-trip-header h3 {
+    margin: 0 0 7px;
+    color: #263D31;
+    font-size: 18px;
+}
+
+.driver-trip-header p {
+    margin: 0;
+    color: #78847C;
+    font-size: 13px;
+}
+
+.driver-trip-details {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 1px solid #E1E6DF;
+    border-bottom: 1px solid #E1E6DF;
+}
+
+.driver-trip-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.driver-trip-details span {
+    color: #78847C;
+    font-size: 12px;
+}
+
+.driver-trip-details strong {
+    color: #263D31;
+    font-size: 14px;
+}
+
+.driver-trip-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 16px;
+}
+
+.driver-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.driver-status-scheduled {
+    background: #FFF3D9;
+    color: #855D16;
+}
+
+.driver-status-in-progress {
+    background: #E8F0F8;
+    color: #315B80;
+}
+
+.driver-status-completed {
+    background: #EDF5EF;
+    color: #285C39;
+}
+
+.driver-action-button {
+    min-height: 40px;
+    padding: 9px 15px;
+    border: 0;
+    border-radius: 5px;
+    background: #263D31;
+    color: #FFFFFF;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.driver-action-button:hover {
+    background: #344F40;
+}
+
+.driver-action-button:focus-visible {
+    outline: 3px solid #C16D4A;
+    outline-offset: 3px;
+}
+
+.driver-action-button:disabled {
+    background: #D5DDD5;
+    color: #78847C;
+    cursor: not-allowed;
+}
+
+/* Passenger list */
+
+.driver-passenger-panel {
+    margin-top: 16px;
+    padding: 18px;
+    background: #F7F8F5;
+    border-radius: 5px;
+}
+
+.driver-passenger-panel h4 {
+    margin: 0 0 14px;
+    color: #263D31;
+    font-size: 15px;
+}
+
+.driver-passenger-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.driver-passenger {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #E1E6DF;
+}
+
+.driver-passenger:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.driver-passenger strong {
+    display: block;
+    color: #263D31;
+    font-size: 13px;
+}
+
+.driver-passenger span {
+    display: block;
+    margin-top: 4px;
+    color: #78847C;
+    font-size: 12px;
+}
+
+.driver-passenger-panel[hidden] {
+    display: none;
+}
+
+.driver-empty {
+    padding: 24px;
+    border: 1px dashed #C8D1C8;
+    border-radius: 6px;
+    color: #78847C;
+    text-align: center;
+}
+
+/* Mobile navigation */
+
+.driver-menu-toggle {
+    display: none;
+    padding: 9px 12px;
+    border: 1px solid #D5DDD5;
+    border-radius: 5px;
+    background: #FFFFFF;
+    color: #263D31;
+    font: inherit;
+    cursor: pointer;
+}
+
+@media (max-width: 900px) {
+    .driver-sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .driver-main {
+        padding: 0 24px 32px;
+    }
+
+    .driver-trip-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .driver-layout {
+        display: block;
+    }
+
+    .driver-sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+        padding: 18px 20px;
+        border-right: 0;
+        border-bottom: 1px solid #E1E6DF;
+    }
+
+    .driver-sidebar-heading {
+        margin: 18px 0 10px;
+    }
+
+    .driver-menu-toggle {
+        display: block;
+        align-self: flex-start;
+        margin-top: 12px;
+    }
+
+    .driver-nav {
+        display: none;
+        margin-top: 12px;
+    }
+
+    .driver-nav.open {
+        display: block;
+    }
+
+    .driver-sidebar-footer {
+        margin-top: 18px;
+    }
+
+    .driver-main {
+        padding: 0 18px 28px;
+    }
+
+    .driver-topbar {
+        min-height: 70px;
+    }
+
+    .driver-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .driver-trip-header {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 420px) {
+    .driver-trip-card {
+        padding: 16px;
+    }
+
+    .driver-trip-details {
+        gap: 14px 10px;
+    }
+
+    .driver-trip-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .driver-action-button {
+        width: 100%;
+    }
+}

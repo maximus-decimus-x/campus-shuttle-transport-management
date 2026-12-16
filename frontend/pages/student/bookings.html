@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Bookings | Campus Shuttle</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
+    <link rel="stylesheet" href="../../css/student.css">
+    <link rel="stylesheet" href="../../css/booking.css">
+
+</head>
+
+<body>
+
+    <div class="student-layout">
+
+        <!-- Sidebar -->
+
+        <aside class="student-sidebar">
+
+            <a href="../../index.html" class="logo">
+                <span class="logo-mark">C</span>
+                <span>Campus Shuttle</span>
+            </a>
+
+            <p class="sidebar-heading">Student portal</p>
+
+            <button
+                class="student-menu-toggle"
+                id="student-menu-toggle"
+                aria-expanded="false"
+                aria-controls="student-nav">
+                Menu
+            </button>
+
+            <ul class="student-nav" id="student-nav">
+
+                <li>
+                    <a href="dashboard.html">Dashboard</a>
+                </li>
+
+                <li>
+                    <a href="bookings.html" class="active">My Bookings</a>
+                </li>
+
+                <li>
+                    <a href="feedback.html">Feedback</a>
+                </li>
+
+            </ul>
+
+            <div class="student-sidebar-footer">
+                <a href="../../index.html">Back to website</a>
+                <a href="#" id="logout-button" style="display: block; margin-top: 10px;">
+                    Sign out
+                </a>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+
+        <main class="student-main">
+
+            <header class="student-topbar">
+                <h2>My bookings</h2>
+
+                <div class="student-user">
+                    <div class="student-user-details">
+                        <strong>Student Account</strong>
+                        <span>Student</span>
+                    </div>
+                </div>
+            </header>
+
+
+            <section class="student-heading">
+
+                <h1>Your shuttle reservations</h1>
+
+                <p>
+                    View and track the shuttle journeys you have booked.
+                </p>
+
+                <div style="margin-top: 20px;">
+                    <a href="book-shuttle.html" class="btn btn-primary">
+                        Book a shuttle
+                    </a>
+                </div>
+
+            </section>
+
+
+            <!-- Booking Filters -->
+
+            <section class="student-section">
+
+                <div class="bookings-toolbar">
+
+                    <div class="booking-field">
+                        <label for="booking-search">Search bookings</label>
+
+                        <input
+                            type="search"
+                            id="booking-search"
+                            placeholder="Search by reference or route">
+                    </div>
+
+                    <div class="booking-field">
+                        <label for="booking-filter">Filter by status</label>
+
+                        <select id="booking-filter">
+                            <option value="all">All bookings</option>
+                            <option value="pending">Pending</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="approved">Approved</option>
+                            <option value="completed">Completed</option>
+                            <option value="rejected">Rejected</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Booking List -->
+
+            <section class="student-section">
+
+                <div class="student-section-header">
+                    <h2>Reservation history</h2>
+                    <span id="booking-count">0 bookings</span>
+                </div>
+
+                <div id="bookings-list" class="bookings-list">
+
+                    <!-- Bookings are inserted here by bookings.js -->
+
+                </div>
+
+                <p
+                    id="bookings-empty"
+                    class="bookings-empty"
+                    style="display: none;">
+
+                    No bookings found. Book a shuttle to see your
+                    reservations here.
+
+                </p>
+
+            </section>
+
+
+            <p class="demo-note">
+                Showing your shuttle reservations stored in the database.
+            </p>
+
+        </main>
+
+    </div>
+
+
+    <script src="../../js/api.js"></script>
+    <script src="../../js/main.js"></script>
+    <script src="../../js/bookings.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Route Management | Campus Shuttle</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
+    <link rel="stylesheet" href="../../css/admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <aside class="admin-sidebar">
+
+    <a href="../../index.html" class="logo">
+        <span class="logo-mark">C</span>
+        <span>Campus Shuttle</span>
+    </a>
+
+    <p class="admin-sidebar-heading">Administration</p>
+
+    <button
+        class="admin-menu-toggle"
+        id="admin-menu-toggle"
+        aria-expanded="false"
+        aria-controls="admin-nav">
+        Menu
+    </button>
+
+    <ul class="admin-nav" id="admin-nav">
+        <li>
+            <a href="dashboard.html">Dashboard</a>
+        </li>
+        <li>
+            <a href="buses.html">Bus Management</a>
+        </li>
+        <li>
+            <a href="drivers.html">Driver Management</a>
+        </li>
+        <li>
+            <a href="routes.html" class="active">Route Management</a>
+        </li>
+        <li>
+            <a href="bookings.html">Booking Management</a>
+        </li>
+    </ul>
+
+    <div class="admin-sidebar-footer">
+        <a href="../../index.html">Back to website</a>
+        <a href="#" id="logout-button" style="display: block; margin-top: 10px;">
+            Sign out
+        </a>
+    </div>
+
+</aside>
+
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+    <div>
+        <h1>Route Management</h1>
+        <p>Create and manage campus shuttle routes.</p>
+    </div>
+</header>
+
+        <section class="admin-content">
+
+            <section class="admin-panel">
+                <div class="admin-panel-header">
+                    <h2 id="route-form-heading">Add New Route</h2>
+                    <p>Enter the route details below.</p>
+                </div>
+
+                <form id="route-form" class="admin-form">
+
+                    <input type="hidden" id="original-route-id">
+
+                    <div class="admin-form-grid">
+
+                        <div class="admin-form-group">
+                            <label for="route-id">Route ID</label>
+                            <input type="text" id="route-id"
+                                   placeholder="Auto-assigned" readonly>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="route-name">Route Name</label>
+                            <input type="text" id="route-name"
+                                   placeholder="e.g. Main Campus - DHA" required>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="route-start">Starting Location</label>
+                            <input type="text" id="route-start"
+                                   placeholder="Enter starting location" required>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="route-destination">Destination</label>
+                            <input type="text" id="route-destination"
+                                   placeholder="Enter destination" required>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="route-distance">Distance (KM)</label>
+                            <input type="number" id="route-distance"
+                                   placeholder="e.g. 15" min="0" step="0.1" required>
+                        </div>
+
+                    </div>
+
+                    <div class="admin-form-actions">
+                        <button type="submit" class="admin-primary-button"
+                                id="route-submit-button">
+                            Add Route
+                        </button>
+
+                        <button type="button" class="admin-secondary-button"
+                                id="route-cancel-edit" hidden>
+                            Cancel
+                        </button>
+                    </div>
+
+                    <p id="route-form-message"
+                       class="admin-form-message"
+                       aria-live="polite"></p>
+
+                </form>
+            </section>
+
+            <section class="admin-panel">
+
+                <div class="admin-panel-header">
+                    <h2>Registered Routes</h2>
+                    <p>View and manage available shuttle routes.</p>
+                </div>
+
+                <div class="admin-search">
+                    <input type="search" id="route-search"
+                           placeholder="Search by route ID, name or location">
+                </div>
+
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Route ID</th>
+                                <th>Route Name</th>
+                                <th>Starting Point</th>
+                                <th>Destination</th>
+                                <th>Distance</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="route-table-body"></tbody>
+                    </table>
+                </div>
+
+                <p id="route-empty-message"
+                   class="admin-empty-message" hidden>
+                    No routes found.
+                </p>
+
+            </section>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="../../js/api.js"></script>
+<script src="../../js/routes.js"></script>
+</body>
+</html>
