@@ -45,11 +45,7 @@
                         <label for="pickup">Pickup location</label>
 
                         <select id="pickup" name="pickup" required>
-                            <option value="">Select pickup location</option>
-                            <option value="Main Campus">Main Campus</option>
-                            <option value="Gulberg">Gulberg</option>
-                            <option value="Johar Town">Johar Town</option>
-                            <option value="Model Town">Model Town</option>
+                            <option value="">Loading pickup locations...</option>
                         </select>
                     </div>
 
@@ -57,11 +53,7 @@
                         <label for="destination">Destination</label>
 
                         <select id="destination" name="destination" required>
-                            <option value="">Select destination</option>
-                            <option value="Main Campus">Main Campus</option>
-                            <option value="Gulberg">Gulberg</option>
-                            <option value="Johar Town">Johar Town</option>
-                            <option value="Model Town">Model Town</option>
+                            <option value="">Loading destinations...</option>
                         </select>
                     </div>
 
@@ -80,15 +72,10 @@
                         </div>
 
                         <div class="booking-field">
-                            <label for="departure">Departure time</label>
+                            <label for="departure">Trip &amp; departure time</label>
 
                             <select id="departure" name="departure" required>
-                                <option value="">Select departure</option>
-                                <option value="07:30 AM">07:30 AM</option>
-                                <option value="09:00 AM">09:00 AM</option>
-                                <option value="12:30 PM">12:30 PM</option>
-                                <option value="03:00 PM">03:00 PM</option>
-                                <option value="05:00 PM">05:00 PM</option>
+                                <option value="">Select pickup and destination first</option>
                             </select>
                         </div>
 
@@ -128,7 +115,7 @@
                     <h3>Booking confirmed</h3>
 
                     <p>
-                        Your demo booking reference:
+                        Your booking reference:
                         <strong id="confirmation-reference"></strong>
                     </p>
 
@@ -158,8 +145,7 @@
                     </p>
 
                     <p>
-                        This confirmation is temporary. Connect the backend
-                        to save bookings permanently.
+                        Your reservation has been saved to the database.
                     </p>
 
                 </section>
@@ -204,9 +190,8 @@
                 </div>
 
                 <p class="booking-note">
-                    Fares shown are sample values for the frontend demo.
-                    Actual prices and seat availability will come from
-                    the backend.
+                    Available routes, schedules, and trips are loaded from
+                    the backend database.
                 </p>
 
             </aside>
@@ -215,6 +200,7 @@
 
     </main>
 
+    <script src="../../js/api.js"></script>
     <script src="../../js/booking.js"></script>
 
 </body>

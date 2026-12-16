@@ -1,10 +1,15 @@
 // =====================================
 // MY BOOKINGS
+// Connected to Backend REST API
 // =====================================
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", async function () {
+    const api = window.CampusShuttleAPI;
 
-    const STORAGE_KEY = "campusShuttleBookings";
+    if (!api) return;
+
+    const user = await api.requireAuth(["student"]);
+    if (!user) return;
 
     const bookingsList = document.getElementById("bookings-list");
     const searchInput = document.getElementById("booking-search");
@@ -12,23 +17,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const emptyMessage = document.getElementById("bookings-empty");
     const bookingCount = document.getElementById("booking-count");
 
-    function getBookings() {
-        try {
-            return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-        } catch (error) {
-            return [];
-        }
-    }
-
-    function formatDate(date) {
-        if (!date) return "Not available";
-
-        const [year, month, day] = date.split("-");
-        return `${day}/${month}/${year}`;
-    }
+    let bookings = [];
 
     function createBookingCard(booking) {
-
         const card = document.createElement("article");
         card.className = "booking-history-card";
 
@@ -36,14 +27,13 @@ document.addEventListener("DOMContentLoaded", function () {
         heading.className = "booking-history-heading";
 
         const route = document.createElement("h3");
-        route.textContent =
-            `${booking.pickup} → ${booking.destination}`;
+        route.textContent = `${booking.pickup} → ${booking.destination}`;
 
         const status = document.createElement("span");
-        status.className =
-            "booking-status status-" +
-            String(booking.status).toLowerCase();
-
+        const statusSlug = String(booking.status || "Confirmed")
+            .toLowerCase()
+            .replace(/\s+/g, "-");
+        status.className = `booking-status status-${statusSlug}`;
         status.textContent = booking.status;
 
         heading.append(route, status);
@@ -55,18 +45,19 @@ document.addEventListener("DOMContentLoaded", function () {
         const details = document.createElement("div");
         details.className = "booking-history-details";
 
+        const fareLabel =
+            booking.totalFare !== null && booking.totalFare !== undefined
+                ? "Rs. " + Number(booking.totalFare).toLocaleString("en-PK")
+                : "--";
+
         const detailItems = [
-            ["Travel date", formatDate(booking.date)],
+            ["Travel date", api.formatDate(booking.date)],
             ["Departure", booking.departure],
             ["Seats", booking.seats],
-            [
-                "Total fare",
-                "Rs. " + Number(booking.totalFare).toLocaleString("en-PK")
-            ]
+            ["Total fare", fareLabel]
         ];
 
         detailItems.forEach(function (item) {
-
             const detail = document.createElement("div");
 
             const label = document.createElement("span");
@@ -77,38 +68,33 @@ document.addEventListener("DOMContentLoaded", function () {
 
             detail.append(label, value);
             details.appendChild(detail);
-
         });
 
         card.append(heading, reference, details);
-
         return card;
     }
 
     function renderBookings() {
-
-        const bookings = getBookings();
-
         const searchTerm = searchInput.value.trim().toLowerCase();
-        const selectedStatus = filterInput.value;
+        const selectedStatus = filterInput.value.toLowerCase();
 
         const filteredBookings = bookings.filter(function (booking) {
-
             const searchableText = [
                 booking.reference,
+                booking.routeName,
                 booking.pickup,
                 booking.destination,
                 booking.departure
-            ].join(" ").toLowerCase();
+            ]
+                .join(" ")
+                .toLowerCase();
 
             const matchesSearch = searchableText.includes(searchTerm);
-
             const matchesStatus =
                 selectedStatus === "all" ||
-                String(booking.status).toLowerCase() === selectedStatus;
+                String(booking.status || "").toLowerCase() === selectedStatus;
 
             return matchesSearch && matchesStatus;
-
         });
 
         bookingsList.replaceChildren();
@@ -117,8 +103,9 @@ document.addEventListener("DOMContentLoaded", function () {
             bookingsList.appendChild(createBookingCard(booking));
         });
 
-        bookingCount.textContent =
-            `${filteredBookings.length} booking${filteredBookings.length === 1 ? "" : "s"}`;
+        bookingCount.textContent = `${filteredBookings.length} booking${
+            filteredBookings.length === 1 ? "" : "s"
+        }`;
 
         emptyMessage.style.display =
             filteredBookings.length === 0 ? "block" : "none";
@@ -135,13 +122,89 @@ document.addEventListener("DOMContentLoaded", function () {
     searchInput.addEventListener("input", renderBookings);
     filterInput.addEventListener("change", renderBookings);
 
+    bookingCount.textContent = "Loading...";
 
-window.addEventListener("storage", function (event) {
-    if (event.key === STORAGE_KEY) {
+    try {
+        const [
+            rawBookings,
+            tripPassengers,
+            trips,
+            schedules,
+            routes,
+            payments
+        ] = await Promise.all([
+            api.listAllResources("bookings"),
+            api.listAllResources("trip-passengers"),
+            api.listAllResources("trips"),
+            api.listAllResources("schedules"),
+            api.listAllResources("routes"),
+            api.listAllResources("payments")
+        ]);
+
+        const tpByBooking = new Map();
+        tripPassengers.forEach(tp => tpByBooking.set(tp.bookingid, tp));
+
+        const tripMap = new Map(trips.map(t => [t.tripsid, t]));
+        const routeMap = new Map(routes.map(r => [r.routeid, r]));
+        const scheduleByTrip = new Map();
+        schedules.forEach(s => {
+            if (!scheduleByTrip.has(s.tripsid)) {
+                scheduleByTrip.set(s.tripsid, s);
+            }
+        });
+
+        const paymentByBooking = new Map();
+        payments.forEach(p => {
+            const prev = paymentByBooking.get(p.bookingid) || 0;
+            paymentByBooking.set(p.bookingid, prev + Number(p.amount || 0));
+        });
+
+        bookings = rawBookings
+            .map(b => {
+                const tp = tpByBooking.get(b.bookingid);
+                const trip = tripMap.get(b.tripsid);
+                const sched = scheduleByTrip.get(b.tripsid);
+                const route = trip ? routeMap.get(trip.routeid) : null;
+
+                const rawDate =
+                    b.bookingdate ||
+                    (sched && sched.scheduledate) ||
+                    (trip && trip.departuretime);
+                const rawTime =
+                    (sched && sched.departuretime) ||
+                    (trip && trip.departuretime) ||
+                    b.bookingdate ||
+                    "";
+
+                const paid = paymentByBooking.has(b.bookingid)
+                    ? paymentByBooking.get(b.bookingid)
+                    : route && route.distance != null
+                      ? Math.round(Number(route.distance) * 20) *
+                        Number(b.seatsbooked || 1)
+                      : null;
+
+                return {
+                    bookingid: b.bookingid,
+                    reference: `BK-${b.bookingid}`,
+                    routeName: route ? route.routename : "",
+                    pickup: route ? route.startloc : "Campus",
+                    destination: route
+                        ? route.endloc
+                        : `Trip #${b.tripsid}`,
+                    date: rawDate,
+                    departure: api.formatTime(rawTime),
+                    seats: b.seatsbooked,
+                    totalFare: paid,
+                    status: (tp && tp.status) || "Confirmed"
+                };
+            })
+            .sort((a, b) => b.bookingid - a.bookingid);
+
         renderBookings();
+    } catch (error) {
+        bookingCount.textContent = "0 bookings";
+        emptyMessage.style.display = "block";
+        emptyMessage.textContent =
+            error.message || "Unable to load your bookings from the server.";
     }
-});
-
-    renderBookings();
-
 });

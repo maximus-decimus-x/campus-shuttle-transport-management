@@ -51,6 +51,9 @@
 
     <div class="admin-sidebar-footer">
         <a href="../../index.html">Back to website</a>
+        <a href="#" id="logout-button" style="display: block; margin-top: 10px;">
+            Sign out
+        </a>
     </div>
 
 </aside>
@@ -81,7 +84,7 @@
                         <div class="admin-form-group">
                             <label for="route-id">Route ID</label>
                             <input type="text" id="route-id"
-                                   placeholder="e.g. ROUTE-04" required>
+                                   placeholder="Auto-assigned" readonly>
                         </div>
 
                         <div class="admin-form-group">
@@ -105,15 +108,7 @@
                         <div class="admin-form-group">
                             <label for="route-distance">Distance (KM)</label>
                             <input type="number" id="route-distance"
-                                   placeholder="e.g. 15" min="0.1" step="0.1" required>
-                        </div>
-
-                        <div class="admin-form-group">
-                            <label for="route-status">Route Status</label>
-                            <select id="route-status" required>
-                                <option value="Active">Active</option>
-                                <option value="Inactive">Inactive</option>
-                            </select>
+                                   placeholder="e.g. 15" min="0" step="0.1" required>
                         </div>
 
                     </div>
@@ -179,6 +174,7 @@
     </main>
 </div>
 
+<script src="../../js/api.js"></script>
 <script src="../../js/routes.js"></script>
 </body>
 </html>

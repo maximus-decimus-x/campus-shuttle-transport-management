@@ -52,6 +52,9 @@
 
             <div class="admin-sidebar-footer">
                 <a href="../../index.html">Back to website</a>
+                <a href="#" id="logout-button" style="display: block; margin-top: 10px;">
+                    Sign out
+                </a>
             </div>
 
         </aside>
@@ -102,8 +105,8 @@
                             <input
                                 type="text"
                                 id="bus-id"
-                                placeholder="Example: BUS-04"
-                                required>
+                                placeholder="Auto-assigned"
+                                readonly>
                         </div>
 
                         <div class="admin-form-group">
@@ -112,6 +115,16 @@
                                 type="text"
                                 id="bus-registration"
                                 placeholder="Example: LEA-1234"
+                                required>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="bus-type">Vehicle type</label>
+                            <input
+                                type="text"
+                                id="bus-type"
+                                value="Bus"
+                                placeholder="Example: Bus"
                                 required>
                         </div>
 
@@ -129,6 +142,7 @@
                         <div class="admin-form-group">
                             <label for="bus-status">Bus status</label>
                             <select id="bus-status" required>
+                                <option value="Active">Active</option>
                                 <option value="Available">Available</option>
                                 <option value="Unavailable">Unavailable</option>
                                 <option value="Maintenance">Maintenance</option>
@@ -212,8 +226,7 @@
 
 
             <p class="admin-demo-note">
-                Bus records are currently saved in this browser.
-                Database integration will be added with the backend.
+                Vehicle records are stored in the PostgreSQL database via the backend API.
             </p>
 
         </main>
@@ -221,6 +234,7 @@
     </div>
 
 
+    <script src="../../js/api.js"></script>
     <script src="../../js/buses.js"></script>
 
 </body>

@@ -1,10 +1,17 @@
+// =====================================
+// CAMPUS SHUTTLE - ROUTE MANAGEMENT
+// Connected to Backend REST API (/resources/routes)
+// =====================================
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+    const api = window.CampusShuttleAPI;
 
-    const STORAGE_KEY = "campusShuttleRoutes";
+    if (!api) return;
+
+    const user = await api.requireAuth(["admin", "dispatcher"]);
+    if (!user) return;
 
     const routeForm = document.getElementById("route-form");
-
     const originalIdInput = document.getElementById("original-route-id");
 
     const idInput = document.getElementById("route-id");
@@ -12,7 +19,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const startInput = document.getElementById("route-start");
     const destinationInput = document.getElementById("route-destination");
     const distanceInput = document.getElementById("route-distance");
-    const statusInput = document.getElementById("route-status");
 
     const formHeading = document.getElementById("route-form-heading");
     const submitButton = document.getElementById("route-submit-button");
@@ -26,33 +32,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const menuToggle = document.getElementById("admin-menu-toggle");
     const adminNav = document.getElementById("admin-nav");
 
-    const sampleRoutes = [
-        {
-            id: "ROUTE-01",
-            name: "Main Campus - Gulberg",
-            start: "Main Campus",
-            destination: "Gulberg",
-            distance: 12,
-            status: "Active"
-        },
-        {
-            id: "ROUTE-02",
-            name: "Main Campus - Johar Town",
-            start: "Main Campus",
-            destination: "Johar Town",
-            distance: 15,
-            status: "Active"
-        },
-        {
-            id: "ROUTE-03",
-            name: "Main Campus - Model Town",
-            start: "Main Campus",
-            destination: "Model Town",
-            distance: 10,
-            status: "Active"
-        }
-    ];
-
     let routes = [];
 
     function showMessage(message, type) {
@@ -65,46 +44,9 @@ document.addEventListener("DOMContentLoaded", () => {
         formMessage.className = "admin-form-message";
     }
 
-    function loadRoutes() {
-        try {
-            const savedRoutes = localStorage.getItem(STORAGE_KEY);
-
-            if (savedRoutes === null) {
-                routes = sampleRoutes.map(route => ({ ...route }));
-                saveRoutes();
-                return;
-            }
-
-            const parsedRoutes = JSON.parse(savedRoutes);
-
-            if (!Array.isArray(parsedRoutes)) {
-                throw new Error("Stored routes are not an array.");
-            }
-
-            routes = parsedRoutes;
-
-        } catch (error) {
-            console.error("Could not load routes:", error);
-            routes = [];
-            showMessage("Could not load route records. Check browser storage.", "error");
-        }
-    }
-
-    function saveRoutes() {
-        try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(routes));
-            return true;
-        } catch (error) {
-            console.error("Could not save routes:", error);
-            showMessage("Could not save changes. Browser storage may be unavailable.", "error");
-            return false;
-        }
-    }
-
     function resetForm(clearStatus = true) {
         routeForm.reset();
         originalIdInput.value = "";
-
         formHeading.textContent = "Add New Route";
         submitButton.textContent = "Add Route";
         cancelButton.hidden = true;
@@ -114,21 +56,38 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    async function loadRoutes() {
+        try {
+            routes = await api.listAllResources("routes");
+            searchRoutes();
+        } catch (error) {
+            routes = [];
+            renderRoutes([]);
+            showMessage(
+                error.message || "Could not load route records from backend.",
+                "error"
+            );
+        }
+    }
+
     function renderRoutes(list = routes) {
         tableBody.replaceChildren();
-
         emptyMessage.hidden = list.length !== 0;
 
         list.forEach(route => {
-
             const row = document.createElement("tr");
 
+            const distanceText =
+                route.distance !== null && route.distance !== undefined
+                    ? `${route.distance} km`
+                    : "Not set";
+
             const values = [
-                route.id,
-                route.name,
-                route.start,
-                route.destination,
-                `${route.distance} km`
+                `ROUTE-${route.routeid}`,
+                route.routename,
+                route.startloc,
+                route.endloc,
+                distanceText
             ];
 
             values.forEach(value => {
@@ -138,15 +97,9 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
             const statusCell = document.createElement("td");
-
             const status = document.createElement("span");
-            const isActive = (route.status || "Active") === "Active";
-
-            status.className = "admin-route-status " +
-                (isActive ? "active" : "inactive");
-
-            status.textContent = route.status || "Active";
-
+            status.className = "admin-route-status active";
+            status.textContent = "Active";
             statusCell.appendChild(status);
             row.appendChild(statusCell);
 
@@ -157,19 +110,17 @@ document.addEventListener("DOMContentLoaded", () => {
             editButton.type = "button";
             editButton.className = "admin-edit-button";
             editButton.textContent = "Edit";
-
-            editButton.addEventListener("click", () => {
-                editRoute(route.id);
-            });
+            editButton.addEventListener("click", () =>
+                editRoute(route.routeid)
+            );
 
             const deleteButton = document.createElement("button");
             deleteButton.type = "button";
             deleteButton.className = "admin-delete-button";
             deleteButton.textContent = "Delete";
-
-            deleteButton.addEventListener("click", () => {
-                deleteRoute(route.id);
-            });
+            deleteButton.addEventListener("click", () =>
+                deleteRoute(route.routeid)
+            );
 
             actionCell.append(editButton, deleteButton);
             row.appendChild(actionCell);
@@ -179,172 +130,142 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function editRoute(routeId) {
-        const route = routes.find(item => item.id === routeId);
+        const route = routes.find(item => item.routeid === routeId);
 
         if (!route) {
             showMessage("Route record was not found.", "error");
             return;
         }
 
-        originalIdInput.value = route.id;
-
-        idInput.value = route.id;
-        nameInput.value = route.name || "";
-        startInput.value = route.start || "";
-        destinationInput.value = route.destination || "";
+        originalIdInput.value = String(route.routeid);
+        idInput.value = `ROUTE-${route.routeid}`;
+        nameInput.value = route.routename || "";
+        startInput.value = route.startloc || "";
+        destinationInput.value = route.endloc || "";
         distanceInput.value = route.distance ?? "";
-        statusInput.value = route.status || "Active";
 
         formHeading.textContent = "Edit Route";
         submitButton.textContent = "Save Changes";
         cancelButton.hidden = false;
 
         clearMessage();
-
-        routeForm.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
+        routeForm.scrollIntoView({ behavior: "smooth", block: "start" });
+        nameInput.focus();
     }
 
-    function deleteRoute(routeId) {
-        const route = routes.find(item => item.id === routeId);
-
-        if (!route) {
-            return;
-        }
+    async function deleteRoute(routeId) {
+        const route = routes.find(item => item.routeid === routeId);
+        if (!route) return;
 
         const confirmed = window.confirm(
-            `Are you sure you want to delete ${route.name}?`
+            `Are you sure you want to delete ${route.routename}?`
         );
+        if (!confirmed) return;
 
-        if (!confirmed) {
-            return;
+        try {
+            await api.deleteResource("routes", routeId);
+
+            if (originalIdInput.value === String(routeId)) {
+                resetForm();
+            }
+
+            await loadRoutes();
+            showMessage("Route deleted successfully.", "success");
+        } catch (error) {
+            showMessage(
+                error.message || "Unable to delete route record.",
+                "error"
+            );
         }
-
-        const previousRoutes = [...routes];
-
-        routes = routes.filter(item => item.id !== routeId);
-
-        if (!saveRoutes()) {
-            routes = previousRoutes;
-            return;
-        }
-
-        if (originalIdInput.value === routeId) {
-            resetForm();
-        }
-
-        renderRoutes();
-        showMessage("Route deleted successfully.", "success");
     }
 
     function searchRoutes() {
         const query = searchInput.value.trim().toLowerCase();
 
         const filteredRoutes = routes.filter(route => {
-
             const searchableValues = [
-                route.id,
-                route.name,
-                route.start,
-                route.destination,
-                route.status
+                route.routeid,
+                `ROUTE-${route.routeid}`,
+                route.routename,
+                route.startloc,
+                route.endloc
             ];
 
             return searchableValues.some(value =>
-                String(value || "").toLowerCase().includes(query)
+                String(value || "")
+                    .toLowerCase()
+                    .includes(query)
             );
         });
 
         renderRoutes(filteredRoutes);
     }
 
-    routeForm.addEventListener("submit", event => {
-
+    routeForm.addEventListener("submit", async event => {
         event.preventDefault();
         clearMessage();
 
-        const id = idInput.value.trim();
         const name = nameInput.value.trim();
         const start = startInput.value.trim();
         const destination = destinationInput.value.trim();
-        const distance = Number(distanceInput.value);
-        const status = statusInput.value;
-
+        const rawDistance = distanceInput.value.trim();
+        const distance = rawDistance === "" ? null : Number(rawDistance);
         const originalId = originalIdInput.value;
 
-        if (!id || !name || !start || !destination) {
+        if (!name || !start || !destination) {
             showMessage("Please complete all route fields.", "error");
             return;
         }
 
-        if (!Number.isFinite(distance) || distance <= 0) {
-            showMessage("Distance must be greater than zero.", "error");
+        if (distance !== null && (!Number.isFinite(distance) || distance < 0)) {
+            showMessage("Distance must be a non-negative number.", "error");
             return;
         }
 
         if (start.toLowerCase() === destination.toLowerCase()) {
-            showMessage("Starting point and destination cannot be the same.", "error");
-            return;
-        }
-
-        const duplicateId = routes.some(route =>
-            route.id.toLowerCase() === id.toLowerCase() &&
-            route.id !== originalId
-        );
-
-        if (duplicateId) {
-            showMessage("A route with this ID already exists.", "error");
-            return;
-        }
-
-        const updatedRoute = {
-            id,
-            name,
-            start,
-            destination,
-            distance,
-            status
-        };
-
-        const previousRoutes = routes.map(route => ({ ...route }));
-
-        if (originalId) {
-
-            const routeIndex = routes.findIndex(
-                route => route.id === originalId
+            showMessage(
+                "Starting point and destination cannot be the same.",
+                "error"
             );
+            return;
+        }
 
-            if (routeIndex === -1) {
-                showMessage("Route record could not be found.", "error");
-                return;
-            }
+        const originalLabel = submitButton.textContent;
+        submitButton.disabled = true;
+        submitButton.textContent = originalId ? "Saving..." : "Adding...";
 
-            routes[routeIndex] = {
-                ...routes[routeIndex],
-                ...updatedRoute
+        try {
+            const payload = {
+                routename: name,
+                startloc: start,
+                endloc: destination,
+                distance: distance
             };
 
-        } else {
-            routes.push(updatedRoute);
+            if (originalId) {
+                await api.updateResource("routes", originalId, payload);
+                showMessage("Route updated successfully.", "success");
+            } else {
+                await api.createResource("routes", payload);
+                showMessage("Route added successfully.", "success");
+            }
+
+            resetForm(false);
+            searchInput.value = "";
+            await loadRoutes();
+        } catch (error) {
+            showMessage(
+                error.message || "Unable to save route record.",
+                "error"
+            );
+        } finally {
+            submitButton.disabled = false;
+            if (originalIdInput.value === "") {
+                submitButton.textContent = "Add Route";
+            } else {
+                submitButton.textContent = originalLabel;
+            }
         }
-
-        if (!saveRoutes()) {
-            routes = previousRoutes;
-            return;
-        }
-
-        resetForm(false);
-        searchInput.value = "";
-        renderRoutes();
-
-        showMessage(
-            originalId
-                ? "Route updated successfully."
-                : "Route added successfully.",
-            "success"
-        );
     });
 
     cancelButton.addEventListener("click", () => {
@@ -355,11 +276,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (menuToggle && adminNav) {
         menuToggle.addEventListener("click", () => {
-            adminNav.classList.toggle("active");
+            const isOpen = adminNav.classList.toggle("open");
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
         });
     }
 
-    loadRoutes();
-    renderRoutes();
-
+    await loadRoutes();
 });

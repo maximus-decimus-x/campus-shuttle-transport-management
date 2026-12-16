@@ -64,6 +64,9 @@
 
             <div class="student-sidebar-footer">
                 <a href="../../index.html">Back to website</a>
+                <a href="#" id="logout-button" style="display: block; margin-top: 10px;">
+                    Sign out
+                </a>
             </div>
 
         </aside>
@@ -104,8 +107,7 @@
             <section class="feedback-container">
 
                 <div class="student-notice">
-                    Your feedback form is currently a frontend demonstration.
-                    Submissions will be stored once the backend is connected.
+                    Submit transport feedback or report an issue for any scheduled shuttle trip.
                 </div>
 
 
@@ -155,14 +157,13 @@
 
                         <div class="form-group">
 
-                            <label for="booking-id">
-                                Booking ID (optional)
+                            <label for="trip-select">
+                                Shuttle trip
                             </label>
 
-                            <input
-                                type="text"
-                                id="booking-id"
-                                placeholder="Enter your booking ID">
+                            <select id="trip-select" required>
+                                <option value="">Loading available trips...</option>
+                            </select>
 
                         </div>
 
@@ -224,8 +225,7 @@
                                 id="feedback-description"
                                 placeholder="Explain the issue or share your suggestion..."
                                 minlength="10"
-                                required>
-                            </textarea>
+                                required></textarea>
 
                         </div>
 
@@ -249,6 +249,7 @@
     </div>
 
 
+    <script src="../../js/api.js"></script>
     <script src="../../js/main.js"></script>
     <script src="../../js/student.js"></script>
 

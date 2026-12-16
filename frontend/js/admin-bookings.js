@@ -1,7 +1,15 @@
+// =====================================
+// CAMPUS SHUTTLE - BOOKING MANAGEMENT
+// Connected to Backend REST API
+// =====================================
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+    const api = window.CampusShuttleAPI;
 
-    const STORAGE_KEY = "campusShuttleBookings";
+    if (!api) return;
+
+    const user = await api.requireAuth(["admin", "dispatcher"]);
+    if (!user) return;
 
     const tableBody = document.getElementById("admin-booking-table-body");
     const emptyMessage = document.getElementById("admin-booking-empty");
@@ -13,6 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const adminNav = document.getElementById("admin-nav");
 
     const statusOptions = [
+        "Confirmed",
         "Pending",
         "Approved",
         "Rejected",
@@ -21,34 +30,6 @@ document.addEventListener("DOMContentLoaded", () => {
     ];
 
     let bookings = [];
-
-    function loadBookings() {
-        try {
-            const saved = localStorage.getItem(STORAGE_KEY);
-            const parsed = saved ? JSON.parse(saved) : [];
-
-            if (!Array.isArray(parsed)) {
-                throw new Error("Invalid booking data.");
-            }
-
-            bookings = parsed;
-        } catch (error) {
-            console.error("Could not load bookings:", error);
-            bookings = [];
-            showMessage("Could not load booking records.", "error");
-        }
-    }
-
-    function saveBookings() {
-        try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
-            return true;
-        } catch (error) {
-            console.error("Could not save bookings:", error);
-            showMessage("Could not save changes to browser storage.", "error");
-            return false;
-        }
-    }
 
     function showMessage(text, type) {
         message.textContent = text;
@@ -60,20 +41,98 @@ document.addEventListener("DOMContentLoaded", () => {
         message.className = "admin-form-message";
     }
 
-    function formatDate(date) {
-        if (!date) return "Not provided";
-
-        const parts = String(date).split("-");
-
-        if (parts.length !== 3) return date;
-
-        return `${parts[2]}/${parts[1]}/${parts[0]}`;
-    }
-
     function createCell(value) {
         const cell = document.createElement("td");
         cell.textContent = value ?? "Not provided";
         return cell;
+    }
+
+    async function loadBookings() {
+        try {
+            const [
+                rawBookings,
+                tripPassengers,
+                trips,
+                schedules,
+                routes,
+                payments
+            ] = await Promise.all([
+                api.listAllResources("bookings"),
+                api.listAllResources("trip-passengers"),
+                api.listAllResources("trips"),
+                api.listAllResources("schedules"),
+                api.listAllResources("routes"),
+                api.listAllResources("payments")
+            ]);
+
+            const tpByBooking = new Map();
+            tripPassengers.forEach(tp => tpByBooking.set(tp.bookingid, tp));
+            const tripMap = new Map(trips.map(t => [t.tripsid, t]));
+            const routeMap = new Map(routes.map(r => [r.routeid, r]));
+            const scheduleByTrip = new Map();
+            schedules.forEach(s => {
+                if (!scheduleByTrip.has(s.tripsid)) {
+                    scheduleByTrip.set(s.tripsid, s);
+                }
+            });
+
+            const paymentByBooking = new Map();
+            payments.forEach(p => {
+                const prev = paymentByBooking.get(p.bookingid) || 0;
+                paymentByBooking.set(p.bookingid, prev + Number(p.amount || 0));
+            });
+
+            bookings = rawBookings
+                .map(b => {
+                    const tp = tpByBooking.get(b.bookingid);
+                    const trip = tripMap.get(b.tripsid);
+                    const sched = scheduleByTrip.get(b.tripsid);
+                    const route = trip ? routeMap.get(trip.routeid) : null;
+
+                    const rawDate =
+                        b.bookingdate ||
+                        (sched && sched.scheduledate) ||
+                        (trip && trip.departuretime);
+                    const rawTime =
+                        (sched && sched.departuretime) ||
+                        (trip && trip.departuretime) ||
+                        "";
+
+                    const fare = paymentByBooking.has(b.bookingid)
+                        ? paymentByBooking.get(b.bookingid)
+                        : route && route.distance != null
+                          ? Math.round(Number(route.distance) * 20) *
+                            Number(b.seatsbooked || 1)
+                          : undefined;
+
+                    return {
+                        bookingid: b.bookingid,
+                        trip_passid: tp ? tp.trip_passid : b.trip_passid,
+                        reference: `BK-${b.bookingid}`,
+                        routeName: route ? route.routename : "",
+                        pickup: route ? route.startloc : "Not provided",
+                        destination: route
+                            ? route.endloc
+                            : `Trip #${b.tripsid}`,
+                        date: rawDate,
+                        departure: api.formatTime(rawTime),
+                        seats: b.seatsbooked,
+                        totalFare: fare,
+                        status: (tp && tp.status) || "Confirmed"
+                    };
+                })
+                .sort((a, b) => b.bookingid - a.bookingid);
+
+            renderBookings();
+        } catch (error) {
+            console.error("Could not load bookings:", error);
+            bookings = [];
+            renderBookings();
+            showMessage(
+                error.message || "Could not load booking records from backend.",
+                "error"
+            );
+        }
     }
 
     function renderBookings() {
@@ -82,65 +141,64 @@ document.addEventListener("DOMContentLoaded", () => {
         const query = searchInput.value.trim().toLowerCase();
         const selectedStatus = statusFilter.value;
 
-        const filteredBookings = bookings
-            .map((booking, index) => ({ booking, index }))
-            .filter(({ booking }) => {
+        const filteredBookings = bookings.filter(booking => {
+            const searchableText = [
+                booking.reference,
+                booking.routeName,
+                booking.pickup,
+                booking.destination,
+                booking.date,
+                booking.departure,
+                booking.status
+            ]
+                .join(" ")
+                .toLowerCase();
 
-                const searchableText = [
-                    booking.reference,
-                    booking.pickup,
-                    booking.destination,
-                    booking.date,
-                    booking.departure,
-                    booking.status
-                ].join(" ").toLowerCase();
+            const matchesSearch = searchableText.includes(query);
 
-                const matchesSearch = searchableText.includes(query);
-
-                const matchesStatus =
-                    selectedStatus === "All" ||
-                    String(booking.status || "Pending").toLowerCase() ===
+            const matchesStatus =
+                selectedStatus === "All" ||
+                String(booking.status || "").toLowerCase() ===
                     selectedStatus.toLowerCase();
 
-                return matchesSearch && matchesStatus;
-            });
+            return matchesSearch && matchesStatus;
+        });
 
         emptyMessage.hidden = filteredBookings.length !== 0;
 
-        filteredBookings.forEach(({ booking, index }) => {
-
+        filteredBookings.forEach(booking => {
             const row = document.createElement("tr");
 
             row.append(
                 createCell(booking.reference),
-                createCell(`${booking.pickup || "Not provided"} → ${booking.destination || "Not provided"}`),
+                createCell(
+                    booking.routeName ||
+                        `${booking.pickup} → ${booking.destination}`
+                ),
                 createCell(booking.pickup),
                 createCell(booking.destination),
-                createCell(formatDate(booking.date)),
+                createCell(api.formatDate(booking.date)),
                 createCell(booking.departure),
                 createCell(booking.seats),
                 createCell(
                     booking.totalFare !== undefined
-                        ? "Rs. " + Number(booking.totalFare).toLocaleString("en-PK")
+                        ? "Rs. " +
+                              Number(booking.totalFare).toLocaleString("en-PK")
                         : "Not provided"
                 )
             );
 
-            // Booking status
             const statusCell = document.createElement("td");
             const statusBadge = document.createElement("span");
-
             const currentStatus = booking.status || "Pending";
 
             statusBadge.className =
                 "admin-booking-status " + currentStatus.toLowerCase();
-
             statusBadge.textContent = currentStatus;
 
             statusCell.appendChild(statusBadge);
             row.appendChild(statusCell);
 
-            // Action controls
             const actionCell = document.createElement("td");
             actionCell.className = "admin-booking-actions";
 
@@ -162,70 +220,90 @@ document.addEventListener("DOMContentLoaded", () => {
             updateButton.type = "button";
             updateButton.className = "admin-edit-button";
             updateButton.textContent = "Update";
-
             updateButton.addEventListener("click", () => {
-                updateBookingStatus(index, statusSelect.value);
+                updateBookingStatus(booking, statusSelect.value, updateButton);
             });
 
-            const deleteButton = document.createElement("button");
-            deleteButton.type = "button";
-            deleteButton.className = "admin-delete-button";
-            deleteButton.textContent = "Delete";
-
-            deleteButton.addEventListener("click", () => {
-                deleteBooking(index);
+            const cancelButton = document.createElement("button");
+            cancelButton.type = "button";
+            cancelButton.className = "admin-delete-button";
+            cancelButton.textContent = "Cancel";
+            cancelButton.disabled =
+                String(currentStatus).toLowerCase() === "cancelled";
+            cancelButton.addEventListener("click", () => {
+                cancelBooking(booking, cancelButton);
             });
 
-            actionCell.append(statusSelect, updateButton, deleteButton);
+            actionCell.append(statusSelect, updateButton, cancelButton);
             row.appendChild(actionCell);
 
             tableBody.appendChild(row);
         });
     }
 
-    function updateBookingStatus(index, newStatus) {
-        if (!bookings[index]) {
-            showMessage("Booking record was not found.", "error");
+    async function updateBookingStatus(booking, newStatus, button) {
+        if (!booking.trip_passid) {
+            showMessage(
+                "Linked trip-passenger record was not found for this booking.",
+                "error"
+            );
             return;
         }
 
-        const previousBookings = bookings.map(
-            booking => ({ ...booking })
-        );
+        const originalLabel = button.textContent;
+        button.disabled = true;
+        button.textContent = "Saving...";
 
-        bookings[index].status = newStatus;
-
-        if (!saveBookings()) {
-            bookings = previousBookings;
-            return;
+        try {
+            await api.updateResource("trip-passengers", booking.trip_passid, {
+                status: newStatus
+            });
+            booking.status = newStatus;
+            renderBookings();
+            showMessage("Booking status updated successfully.", "success");
+        } catch (error) {
+            showMessage(
+                error.message || "Unable to update booking status.",
+                "error"
+            );
+            button.disabled = false;
+            button.textContent = originalLabel;
         }
-
-        renderBookings();
-        showMessage("Booking status updated successfully.", "success");
     }
 
-    function deleteBooking(index) {
-        const booking = bookings[index];
-
-        if (!booking) return;
-
-        const confirmed = window.confirm(
-            `Delete booking ${booking.reference || ""}?`
-        );
-
-        if (!confirmed) return;
-
-        const previousBookings = [...bookings];
-
-        bookings.splice(index, 1);
-
-        if (!saveBookings()) {
-            bookings = previousBookings;
+    async function cancelBooking(booking, button) {
+        if (!booking.trip_passid) {
+            showMessage(
+                "Linked trip-passenger record was not found for this booking.",
+                "error"
+            );
             return;
         }
 
-        renderBookings();
-        showMessage("Booking deleted successfully.", "success");
+        const confirmed = window.confirm(
+            `Cancel booking ${booking.reference}?`
+        );
+        if (!confirmed) return;
+
+        const originalLabel = button.textContent;
+        button.disabled = true;
+        button.textContent = "Cancelling...";
+
+        try {
+            await api.updateResource("trip-passengers", booking.trip_passid, {
+                status: "Cancelled"
+            });
+            booking.status = "Cancelled";
+            renderBookings();
+            showMessage("Booking cancelled successfully.", "success");
+        } catch (error) {
+            showMessage(
+                error.message || "Unable to cancel booking.",
+                "error"
+            );
+            button.disabled = false;
+            button.textContent = originalLabel;
+        }
     }
 
     searchInput.addEventListener("input", () => {
@@ -238,21 +316,12 @@ document.addEventListener("DOMContentLoaded", () => {
         renderBookings();
     });
 
-    // Refresh when bookings change in another browser tab.
-    window.addEventListener("storage", event => {
-        if (event.key === STORAGE_KEY) {
-            loadBookings();
-            renderBookings();
-        }
-    });
-
     if (menuToggle && adminNav) {
         menuToggle.addEventListener("click", () => {
-            adminNav.classList.toggle("active");
+            const isOpen = adminNav.classList.toggle("open");
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
         });
     }
 
-    loadBookings();
-    renderBookings();
-
+    await loadBookings();
 });
